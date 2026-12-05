@@ -107,11 +107,11 @@ test("all Day 2 audio metadata matches its manifest without changing the Sapna v
   for(const item of allAudioItems)assert.ok(statSync(new URL(`audio/${item.id}.mp3`,root)).size>1000);
 });
 
-test("Warm Heritage text and controls meet WCAG AA contrast for their semantic surfaces",()=>{
+test("Fresh Botanical text and controls meet WCAG AA contrast for their semantic surfaces",()=>{
   const css=readFileSync(new URL("../shared/tokens.css",import.meta.url),"utf8");
   const token=name=>{const value=css.match(new RegExp(`--learn-${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];assert.ok(value,`token ${name}`);return value;};
   const lum=hex=>{const channels=hex.slice(1).match(/../g).map(pair=>parseInt(pair,16)/255).map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4);return .2126*channels[0]+.7152*channels[1]+.0722*channels[2];};
   const ratio=(a,b)=>{const values=[lum(a),lum(b)].sort((x,y)=>y-x);return (values[0]+.05)/(values[1]+.05);};
-  const pairs=[["#ffffff","brand"],["#ffffff","brand-hover"],["text","background"],["muted","background"],["speaker-other-text","speaker-other"],["speaker-learner-text","speaker-learner"],["#ffffff","accent-contrast"],["success","success-background"],["error","error-background"],["text","pattern-verb"],["text","mission"],["focus","background"]];
+  const pairs=[["#ffffff","brand"],["#ffffff","brand-hover"],["text","background"],["muted","background"],["speaker-other-text","speaker-other"],["speaker-learner-text","speaker-learner"],["#ffffff","accent-contrast"],["success","success-background"],["error","error-background"],["text","pattern-verb"],["text","pattern-quantity"],["mission-text","mission"],["brand","success-background"],["focus","background"]];
   for(const [foreground,background] of pairs){const fg=foreground.startsWith("#")?foreground:token(foreground),bg=background.startsWith("#")?background:token(background);assert.ok(ratio(fg,bg)>=4.5,`${foreground} on ${background}: ${ratio(fg,bg).toFixed(2)}:1`);}
 });

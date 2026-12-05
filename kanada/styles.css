@@ -71,11 +71,13 @@ main{padding:20px 0}h1{font-family:Georgia,serif;font-size:clamp(1.65rem,3.6vw,2
 @media(orientation:landscape) and (max-height:500px){.mobile-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.mobile-nav a{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
 
-/* Warm Heritage colour-only home update; layout and learning flow stay unchanged. */
+/* Fresh Botanical colour-only home update; layout and learning flow stay unchanged. */
 .home-page{background:var(--learn-background);color:var(--learn-text)}
-.home-page header.home-hero{background:var(--learn-brand)}
-.home-page .brand-row{color:#eee8dd}
-.home-page .hero-lead,.home-page .hero-motto{color:#f2ede4}
+.home-page header.home-hero{background:var(--learn-surface);color:var(--learn-text);border:1px solid var(--learn-border);border-left:4px solid var(--learn-brand)}
+.home-page .brand-row{color:var(--learn-brand)}
+.home-page .kannada-brand{color:var(--learn-brand)}
+.home-page .hero-lead,.home-page .hero-motto{color:var(--learn-muted)}
+.home-page .hero-motto{border-color:var(--learn-border)}
 .home-page .panel,.home-page .lesson-row,.home-page .explore-tile{background:var(--learn-surface);border-color:var(--learn-border);color:var(--learn-text)}
 .home-page .journey-row h2,.home-page .section-title{color:var(--learn-text)}
 .home-page .muted,.home-page .journey .eyebrow{color:var(--learn-muted)}
@@ -83,5 +85,19 @@ main{padding:20px 0}h1{font-family:Georgia,serif;font-size:clamp(1.65rem,3.6vw,2
 .home-page .progress-track{background:var(--learn-surface-muted)}
 .home-page .progress-track span,.home-page .primary-action{background:var(--learn-brand)}
 .home-page .primary-action:hover{background:var(--learn-brand-hover)}
-.home-page .tile-lessons,.home-page .tile-talk,.home-page .tile-blocks,.home-page .tile-reading,.home-page .tile-stories,.home-page .tile-practice{background:var(--learn-surface-muted)}
+.home-page .tile-lessons{background:#e8f4ec}
+.home-page .tile-talk{background:#eaf2fc}
+.home-page .tile-blocks{background:#f1ecfa}
+.home-page .tile-reading{background:#fff1d9}
+.home-page .tile-stories{background:#e9f3f6}
+.home-page .tile-practice{background:#fce9e5}
+.home-page .icon-button{width:44px;height:44px;min-height:44px;background:#f0f8f2;color:var(--learn-brand);border:1px solid #cfe5d6}
+.home-page .icon-button:hover:not(:disabled){background:#e5f2e9;color:var(--learn-brand)}
+.home-page .mobile-nav{border-color:var(--learn-border)}
+.home-page .mobile-nav a[aria-current="page"]{color:var(--learn-brand);font-weight:700}
+.home-page .tile-talk .tile-icon,.home-page .tile-talk small{color:#416b9d;border-color:#416b9d}
+.home-page .tile-blocks .tile-icon,.home-page .tile-blocks small{color:#71589b}
+.home-page .tile-reading .tile-icon,.home-page .tile-reading small{color:#80551f}
+.home-page .tile-stories .tile-icon,.home-page .tile-stories small{color:#35768c}
+.home-page .tile-practice .tile-icon,.home-page .tile-practice small{color:#a44343}
 .home-page :focus-visible{outline-color:var(--learn-focus)}

@@ -45,25 +45,30 @@
 #reset-essential-quiz{min-height:42px;margin:4px 0 10px}
 @media(max-width:560px){.essential-phrase-grid{grid-template-columns:1fr}.essential-phrase-grid .learn-phrase-card{min-height:0}.essential-phrase-grid .learn-phrase-card__copy{padding-right:2px}.essential-phrase-grid .learn-phrase-card__audio{min-width:48px;min-height:48px}.essential-phrase-grid .learn-phrase-card h3{font-size:1.2rem;line-height:1.45}.essential-phrase-grid .learn-phrase-card p{font-size:.9rem}.learn-shared-conversation .learn-phrase-card__copy{min-width:0}}
 
-/* Warm Heritage colour-only update; Day 1 content, layout and behavior stay intact. */
+/* Fresh Botanical colour-only update; Day 1 content, layout and behavior stay intact. */
 body{background:var(--learn-background);color:var(--learn-text)}
 .day-nav{background:var(--learn-background);border-color:var(--learn-border)}
 .day-nav-links a{background:var(--learn-surface-muted);color:var(--learn-brand)}
-.day-nav-links a[aria-current="step"]{background:var(--learn-brand);color:#fff}
+.day-nav-links a[aria-current="step"]{background:#e3f1e8;color:var(--learn-brand);font-weight:700}
 .overview-outcomes{background:var(--learn-surface-muted)}
 .overview-outcomes li::before,.mission-check input{color:var(--learn-success);accent-color:var(--learn-brand)}
 .activity-list a,.pair-card,.practice-panel,.mission-panel,.explore-more{border-color:var(--learn-border);background:var(--learn-surface)}
 .activity-list a:hover{border-color:var(--learn-brand);background:var(--learn-surface-muted)}
-.activity-number{background:var(--learn-accent-contrast);color:#fff}
+.activity-number{background:#dceee3;color:var(--learn-brand)}
 .learn-shared-conversation .learn-phrase-card[data-speaker-role="learner"]{background:var(--learn-speaker-learner)}
 .learn-shared-conversation .learn-phrase-card[data-speaker-role="other"]{background:var(--learn-speaker-other)}
 .learn-pattern__segment[data-role="experiencer"],.learn-pattern__segment[data-role="recipient"],.learn-pattern__segment[data-role="subject"]{background:var(--learn-pattern-subject)}
-.learn-pattern__segment[data-role="object"],.learn-pattern__segment[data-role="quantity"],.learn-pattern__segment[data-role="topic"],.learn-pattern__segment[data-role="repetition"]{background:var(--learn-pattern-object)}
+.learn-pattern__segment[data-role="object"],.learn-pattern__segment[data-role="topic"]{background:var(--learn-pattern-object)}
+.learn-pattern__segment[data-role="quantity"],.learn-pattern__segment[data-role="repetition"]{background:var(--learn-pattern-quantity)}
 .learn-pattern__segment[data-role="verb"],.learn-pattern__segment[data-role="known-info"],.learn-pattern__segment[data-role="action"]{background:var(--learn-pattern-verb)}
 .mission-panel{background:var(--learn-mission)}
+.mission-panel .activity-title .eyebrow{color:var(--learn-mission-text)}
 .answer-options button.correct,.answer-options button.selected-correct{border-color:var(--learn-success);background:var(--learn-success-background);color:var(--learn-success)}
 .answer-options button.incorrect,.answer-options button.selected-incorrect{border-color:var(--learn-error);background:var(--learn-error-background);color:var(--learn-error)}
 .extra-quiz summary,.explore-more>summary,.learn-phrase-card__bridge summary,.pattern-pieces a,.read-link,.mission-steps a,.compact-panel p a{color:var(--learn-brand)}
 .essential-question .quiz-reveal{background:var(--learn-surface-muted);color:var(--learn-text)}
-.learn-shared-header,.mission-panel #complete{background:var(--learn-brand);color:#fff}
-.learn-phrase-card__audio:not(.learn-phrase-card__audio--icon),.full-audio{background:var(--learn-brand);color:#fff;border-color:var(--learn-brand)}
+.learn-shared-header{background:var(--learn-surface);color:var(--learn-text);border-color:var(--learn-border);border-left:4px solid var(--learn-brand)}
+.mission-panel #complete,.full-audio,.wide-action{background:var(--learn-brand);color:#fff;border-color:var(--learn-brand)}
+.learn-phrase-card__audio:not(.learn-phrase-card__audio--icon){background:#f0f8f2;color:var(--learn-brand);border:1px solid #cfe5d6}
+.learn-phrase-card__audio:not(.learn-phrase-card__audio--icon):hover{background:#e5f2e9}
+.essential-phrase-grid .learn-phrase-card__audio{min-width:44px;min-height:44px}

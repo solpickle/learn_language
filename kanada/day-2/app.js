@@ -1,4 +1,4 @@
-import {createAudioToolbar,createConversationCard,createLessonHeader,createPhraseCard,createQuizQuestionFrame,createSectionNavigation,createSentencePattern} from "../shared/components.mjs?v=warm-heritage-20261205-r2";
+import {createAudioToolbar,createConversationCard,createLessonHeader,createPhraseCard,createQuizQuestionFrame,createSectionNavigation,createSentencePattern} from "../shared/components.mjs?v=fresh-botanical-20261206";
 import {allAudioItems,buildPreferenceSentence,conversation,dialogue,essentialQuestions,legacyAudioItems,patternExamples,phrases,questions,replies,story,vocabulary} from "./content.mjs?v=warm-heritage-20261205-r4";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs?v=warm-heritage-20261205-r3";
 import {essentialQuestionsComplete,restoreEssentialSelections} from "./quiz-state.mjs?v=warm-heritage-20261205-r3";
