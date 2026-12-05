@@ -84,3 +84,11 @@ test("coming-soon previews are non-interactive and point to no unavailable route
   assert.ok(previews.every(([markup]) => !/<a\b|href=/.test(markup)));
   assert.equal((page.match(/Coming soon/g) || []).length, 3);
 });
+
+test("Pages publishes all homepage runtime modules and the reused phrase recording", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/publish.yml", root), "utf8");
+  assert.match(workflow, /kanada\/home-data\.mjs/);
+  assert.match(workflow, /kanada\/recorded\.mjs/);
+  assert.match(workflow, /cp kanada\/day-1\/audio\/\*\.mp3/);
+  assert.ok(statSync(new URL(quickPhrase.audio, root)).size > 1000);
+});
