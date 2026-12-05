@@ -1,7 +1,7 @@
 import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions} from "./content.mjs?v=day-1-bus-stop-20261126";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs";
-import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs";
-import {mountAudioToolbar} from "../shared/audio-ui.mjs";
+import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=step-02-audio-hardening-20261205";
+import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=step-02-audio-hardening-20261205";
 
 const $ = id => document.getElementById(id);
 const audioToolbar = mountAudioToolbar({container: $("audio-toolbar"), onRateChange: saveProgress, onStop: () => stopAudio()});
@@ -72,6 +72,7 @@ function play(id, row) {
 }
 function row(item, label, showSpeaker = false) {
   return createPhraseCard(item, {
+    audioBaseURL: import.meta.url,
     audioPath: `./audio/${item.audioId || item.id}.mp3`,
     onPlay: (phrase, card) => play(phrase.audioId || phrase.id, card),
     speaker: showSpeaker ? item.speaker : ""
@@ -134,6 +135,7 @@ $("pattern-segments").replaceChildren(createSentencePattern([
 ]));
 phrases.forEach(item => $("phrase-list").append(row(item, "Listen")));
 $("dialogue-list").append(createConversationCard(dialogue, {
+  audioBaseURL: import.meta.url,
   audioPath: turn => `./audio/${turn.audioId || turn.id}.mp3`,
   onPlay: (turn, card) => play(turn.audioId || turn.id, card)
 }));

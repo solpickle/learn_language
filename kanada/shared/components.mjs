@@ -72,7 +72,7 @@ export function createAudioToolbar({container, initialRate = "0.8", onRateChange
   };
 }
 
-export function createPhraseCard(item, {onPlay = () => {}, audioBaseURL = import.meta.url, audioPath, speaker, speakerRole, className = ""} = {}, doc = document) {
+export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker, speakerRole, className = ""} = {}, doc = document) {
   const phrase = normalizePhrase(item);
   const root = el(doc, "article", `learn-phrase-card lesson-row ${className}`.trim());
   if (speakerRole) root.dataset.speakerRole = speakerRole;
@@ -89,8 +89,8 @@ export function createPhraseCard(item, {onPlay = () => {}, audioBaseURL = import
   if (phrase.context) copy.append(el(doc, "p", "learn-phrase-card__context hint", phrase.context));
   root.append(copy);
   const path = audioPath || phrase.audio;
-  const audioURL = resolveAssetURL(path, audioBaseURL);
-  if (audioURL) {
+  const audioURL = resolveAssetURL(path, audioBaseURL || doc.baseURI);
+  if (audioURL && typeof onPlay === "function") {
     const button = el(doc, "button", "learn-phrase-card__audio", "▶ Listen");
     button.type = "button";
     button.setAttribute("aria-label", `Play ${phrase.english || phrase.kannada}`);
@@ -114,7 +114,7 @@ export function createPhraseCard(item, {onPlay = () => {}, audioBaseURL = import
   return root;
 }
 
-export function createConversationCard(turns, {onPlay = () => {}, audioBaseURL = import.meta.url, audioPath = turn => turn.audio || ""} = {}, doc = document) {
+export function createConversationCard(turns, {onPlay, audioBaseURL, audioPath = turn => turn.audio || ""} = {}, doc = document) {
   const root = el(doc, "div", "learn-shared-conversation");
   root.setAttribute("aria-label", "Conversation");
   turns.forEach(turn => root.append(createPhraseCard(turn, {
