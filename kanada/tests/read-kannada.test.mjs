@@ -33,7 +33,8 @@ test("vowel-mark examples and recognition answers match visible words", () => {
 
 test("Day 1 reading links resolve to available cards", () => {
   const lesson = readFileSync(new URL("../day-1/index.html", import.meta.url), "utf8");
-  const ids = [...lesson.matchAll(/\.\.\/read\/#word-([a-z-]+)/g)].map(match => match[1]);
+  const app = readFileSync(new URL("../day-1/app.js", import.meta.url), "utf8");
+  const ids = [...`${lesson}\n${app}`.matchAll(/\.\.\/read\/#word-([a-z-]+)/g)].map(match => match[1]);
   assert.ok(ids.length >= 5);
   for (const id of ids) assert.ok(words.some(word => word.id === id), id);
 });

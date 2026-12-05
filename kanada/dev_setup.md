@@ -14,7 +14,9 @@
 
 # Kannada app development setup
 
-> **V2 homepage foundation — 2026-12-05:** Step 01 redesigns Home for “Survive in Bengaluru — Learn Kannada,” keeps completion in the existing five lesson localStorage keys, and reuses Day 1’s `slowly.mp3`. The app remains static HTML/CSS/ES modules. See [ROADMAP.md](ROADMAP.md) for future work; do not implement Step 02 until this step is reviewed.
+> **Shared UI — 2026-12-05:** Step 02 adds scoped design tokens and vanilla DOM helpers in `kanada/shared/`. Day 1 uses the shared lesson header, audio toolbar, phrase/conversation cards and authored sentence segments. The existing audio player, quiz behavior and progress key are retained. Run `node --test kanada/tests/*.test.mjs`; the Pages workflow explicitly publishes all four runtime shared assets. See [shared/README.md](shared/README.md). Days 2–5 and reading pages remain on their existing UI.
+
+> **V2 homepage foundation — 2026-12-05:** Step 01 redesigns Home for “Survive in Bengaluru — Learn Kannada,” keeps completion in the existing five lesson localStorage keys, and reuses Day 1’s `slowly.mp3`. The app remains static HTML/CSS/ES modules. See [ROADMAP.md](ROADMAP.md) for the implementation sequence.
 
 > **Day 1 bus-stop update published — 2026-11-26:** PR #27 merged as `c23028b`; Pages run [45676489959](https://github.com/solpickle/learn_language/actions/runs/45676489959) passed. Follow-up PRs #28 and #29 fixed stale module caching and ensured all five pair profiles render; Pages runs 45677235325 and 45677518128 passed. The live [Day 1 page](https://solpickle.github.io/learn_language/kanada/day-1/) has the two-way stranger conversation and five expandable age/gender/student/work profiles. Twenty-one new `kn-IN-SapnaNeural` recordings are included in the Day 1 manifest. Read Kannada has 69 total sight words, 27 grouped under Day 1. All 42 project tests passed; fresh-page review confirmed all five profiles, and live Sapna recording playback succeeded. Fluent-speaker review and user phone feedback remain open.
 

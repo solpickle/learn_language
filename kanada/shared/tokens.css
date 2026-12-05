@@ -1,0 +1,27 @@
+:root {
+  --learn-brand: #124e43;
+  --learn-primary: #16665a;
+  --learn-background: #f7f9f8;
+  --learn-surface: #fff;
+  --learn-text: #23302d;
+  --learn-muted: #59645f;
+  --learn-border: #dde5e0;
+  --learn-success: #24664d;
+  --learn-error: #a33d3d;
+  --learn-speaker-learner: #e5f2eb;
+  --learn-speaker-other: #e7effa;
+  --learn-pattern-subject: #e1edfc;
+  --learn-pattern-object: #e0f1e7;
+  --learn-pattern-verb: #f0e5f7;
+  --learn-space-1: 4px;
+  --learn-space-2: 8px;
+  --learn-space-3: 12px;
+  --learn-space-4: 16px;
+  --learn-space-5: 20px;
+  --learn-space-6: 24px;
+  --learn-space-7: 32px;
+  --learn-radius-sm: 8px;
+  --learn-radius-md: 12px;
+  --learn-radius-lg: 16px;
+  --learn-focus: #0b6b5b;
+}

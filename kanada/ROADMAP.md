@@ -4,8 +4,8 @@ Step 01 is complete when its implementation and acceptance checks pass. All othe
 
 ## Phase A — Application redesign
 
-- [x] Step 01: Homepage redesign and V2 foundation (implemented, automated tests pass, and Pages workflow includes homepage modules; manual responsive checks at 360px, 390px, 430px and desktop remain).
-- [ ] Step 02: Shared UI components.
+- [x] Step 01: Homepage redesign and V2 foundation (merged in PR #31; automated tests and GitHub Pages deployment passed; browser viewport checks covered 360px, 390px, 430px and desktop widths. Physical phone review remains manual).
+- [x] Step 02: Shared UI components (shared tokens, scoped components and Day 1 pilot implemented; 56 automated tests pass; local browser checks covered 320px, 360px, 390px, 430px, 768px and 1280px, including navigation and recorded phrase playback. Physical phone/touch review and fluent-speaker review remain manual; other lesson pages are not migrated).
 - [ ] Step 03: Day 1 update.
 - [ ] Step 04: Day 2 update.
 - [ ] Step 05: Day 3 update.
