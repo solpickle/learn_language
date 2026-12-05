@@ -45,6 +45,7 @@ This repository hosts the Kannada learning MVP at `kanada/` on GitHub Pages. The
 
 - The site is buildless HTML, CSS, and ES modules. Use relative URLs so it works at the GitHub Pages repository path `/learn_language/` and in local HTTP preview.
 - Keep lesson content in a simple data module separate from DOM rendering. Follow the existing `kanada/day-1/` structure where useful, without copying unnecessary features.
+- For new or migrated lesson UI, reuse the scoped helpers in `kanada/shared/` when they fit; keep lesson content, audio engines, progress schemas, and quiz behavior owned by the existing page unless a step explicitly changes them.
 - Saved Kannada MP3s are the default playback path. Browser `kn-IN` TTS is only an optional comparison in the older audio lab; do not depend on an installed Kannada voice or a runtime network TTS request.
 - Generate new recordings with `kanada/scripts/generate_kannada_audio.py`, `kn-IN-SapnaNeural`, and the local `phrases.mjs` adapter. Commit the MP3s and `audio/manifest.json` with the text that produced them. Generation uses online `edge-tts`; the published site does not.
 - Keep Stop, replay, and 0.6x / 0.8x / 1.0x speed behavior predictable, without overlapping audio. Show a clear error if a file cannot play.

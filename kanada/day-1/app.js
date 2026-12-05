@@ -1,8 +1,11 @@
 import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions} from "./content.mjs?v=day-1-bus-stop-20261126";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs";
+import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs";
+import {mountAudioToolbar} from "../shared/audio-ui.mjs";
 
 const $ = id => document.getElementById(id);
-const rate = $("rate"), status = $("status");
+const audioToolbar = mountAudioToolbar({container: $("audio-toolbar"), onRateChange: saveProgress, onStop: () => stopAudio()});
+const rate = audioToolbar.rate;
 const romanToggle = $("show-roman"), englishToggle = $("show-english");
 const storyMode = $("story-mode");
 const storeKey = "learn-kannada-day-1-v1";
@@ -31,15 +34,15 @@ function el(tag, className, value) {
   if (value !== undefined) node.textContent = value;
   return node;
 }
-function stopAudio(message = "Audio stopped.") {
+function stopAudio(message = "Audio stopped.", state = "idle") {
   ++playToken;
   if (cancelCurrent) { const cancel = cancelCurrent; cancelCurrent = null; cancel(); }
   if (currentAudio) { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); currentAudio = null; }
   if (activeRow) { activeRow.classList.remove("story-active"); activeRow = null; }
-  status.textContent = message;
+  audioToolbar.setState(state, message);
 }
 function play(id, row) {
-  stopAudio("Loading Kannada audio…");
+  stopAudio("Loading Kannada audio…", "loading");
   const token = playToken;
   if (row) { activeRow = row; row.classList.add("story-active"); }
   const audio = new Audio(new URL(`./audio/${id}.mp3`, import.meta.url).href);
@@ -55,35 +58,24 @@ function play(id, row) {
       if (token === playToken) {
         if (activeRow) activeRow.classList.remove("story-active");
         activeRow = null; currentAudio = null;
-        status.textContent = ok ? "Finished. Listen again or continue." : "Audio could not play. Check your connection and try again.";
+        audioToolbar.setState(ok ? "idle" : "error", ok ? "Finished. Listen again or continue." : "Audio could not play. Check your connection and try again.");
       }
       resolve(ok && token === playToken);
     };
     const cancel = () => finish(false);
     cancelCurrent = cancel;
-    audio.onplaying = () => { if (token === playToken) status.textContent = "Playing saved Kannada audio. Listen, then repeat."; };
+    audio.onplaying = () => { if (token === playToken) audioToolbar.setState("playing", "Playing saved Kannada audio. Listen, then repeat."); };
     audio.onended = () => finish(true);
     audio.onerror = () => finish(false);
     audio.play().catch(() => finish(false));
   });
 }
 function row(item, label, showSpeaker = false) {
-  const article = el("article", "lesson-row");
-  const copy = el("div");
-  if (showSpeaker) copy.append(el("span", "speaker", item.speaker));
-  copy.append(el("h3", "", item.kannada));
-  const roman = el("p", "romanized", item.roman);
-  roman.dataset.roman = "";
-  const english = el("p", "meaning", item.english);
-  english.dataset.english = "";
-  copy.append(roman, english);
-  if (item.note) copy.append(el("p", "hint", item.note));
-  const button = el("button", "", `▶ ${label}`);
-  button.type = "button";
-  button.setAttribute("aria-label", `Play ${item.english}`);
-  button.addEventListener("click", () => play(item.audioId || item.id, article));
-  article.append(copy, button);
-  return article;
+  return createPhraseCard(item, {
+    audioPath: `./audio/${item.audioId || item.id}.mp3`,
+    onPlay: (phrase, card) => play(phrase.audioId || phrase.id, card),
+    speaker: showSpeaker ? item.speaker : ""
+  });
 }
 function applyVisibility() {
   document.querySelectorAll("[data-roman]").forEach(node => node.hidden = !romanToggle.checked);
@@ -133,8 +125,18 @@ function renderQuiz() {
 }
 
 loadProgress();
+$("lesson-header").replaceChildren(createLessonHeader({href: "../", category: "Daily lesson · Day 1", title: "Your first conversation", objective: "Meet someone at a bus stop. Say hello, introduce yourself, and find out where they live, work, or study.", difficulty: "Beginner", duration: "10 minutes"}));
+$("pattern-segments").replaceChildren(createSentencePattern([
+  {kannada:"ನನಗೆ",roman:"nanage",meaning:"to me",role:"subject",href:"../read/#word-nanage"},
+  {kannada:"ಸ್ವಲ್ಪ",roman:"swalpa",meaning:"a little",role:"object",href:"../read/#word-swalpa"},
+  {kannada:"ಕನ್ನಡ",roman:"Kannada",meaning:"Kannada",role:"object",href:"../read/#word-kannada"},
+  {kannada:"ಗೊತ್ತು",roman:"gottu",meaning:"known / familiar",role:"verb",href:"../read/#word-gottu"}
+]));
 phrases.forEach(item => $("phrase-list").append(row(item, "Listen")));
-dialogue.forEach(item => $("dialogue-list").append(row(item, "Listen", true)));
+$("dialogue-list").append(createConversationCard(dialogue, {
+  audioPath: turn => `./audio/${turn.audioId || turn.id}.mp3`,
+  onPlay: (turn, card) => play(turn.audioId || turn.id, card)
+}));
 const defaultPairings = [
   {title:"Boy and girl · 15", people:"Two school students", context:"Both are waiting for the bus to school.", phraseIds:["study-school", "going-school"]},
   {title:"Boy and boy · 20", people:"Two college students", context:"They meet on the way to class.", phraseIds:["study-college", "going-college"]},
@@ -176,3 +178,4 @@ $("complete").addEventListener("click", () => {
   $("completion").textContent = "Day 1 finished! Come back and replay the conversation tomorrow.";
   saveProgress();
 });
+window.addEventListener("pagehide", () => stopAudio("Audio stopped."), {once: true});
