@@ -58,20 +58,27 @@ key and audio engine remain page-owned. Days 2–5 and reading pages have not be
 migrated. Keep each lesson's content, progress schema and feedback behavior
 authoritative when adopting these helpers.
 
-## Shared visual identity — Warm Heritage
+## Shared visual identity — Fresh Botanical
 
-Use `tokens.css` as the source of truth for color. The app uses warm ivory
-backgrounds (`--learn-background`), white learning surfaces, ink-blue primary
-actions and selected navigation (`--learn-brand`), and dark readable text.
-Terracotta (`--learn-accent`) is reserved for small chapter or activity accents.
-For white text on a numbered activity dot, use the darker
-`--learn-accent-contrast` variant to keep the number readable. Other-speaker chat
-uses mist blue and learner chat uses sage, with separate text colors. Pattern
-blocks use mist blue for person/topic, sage for the item, and lavender for the
-expression. Amber is for practical missions. Green and red with pale backgrounds
-are reserved for success and error feedback. Focus uses the muted blue focus
-token. Keep subtle borders, 12–16px radii, short efficient spacing, and avoid
-large saturated fills, gradients, heavy shadows, or unnecessary animation.
+`tokens.css` is the source of truth for color across Home and completed shared
+lessons. Use a bright warm-white page (`--learn-background`), white cards, charcoal
+text, and subtle borders. Reserve moderate botanical green
+(`--learn-brand`) for primary actions, links, small accents and audio icons.
+Selected navigation uses pale mint with green text. Audio controls sit on a pale
+mint surface. Other-speaker chat stays mist blue; learner chat stays soft sage.
+Pattern blocks use mist blue, sage, lavender, and muted peach for quantity or
+repetition. Use muted amber for missions and practical tips. Reserve stronger
+green and muted red for correct and incorrect feedback. Keep focus visible and
+high contrast. Use pastel accents sparingly, subtle borders, 12–16px radii,
+efficient spacing, and avoid large saturated fills, gradients, heavy shadows,
+or unnecessary animation. Verify text and controls meet WCAG AA on their
+semantic surfaces.
+
+For future lesson work, reuse these tokens and the shared component styles
+instead of adding lesson-specific palette values. Keep the header light, preserve
+the blue/green speaker distinction in dialogues, and maintain at least 44px
+interactive targets. Existing SVG illustrations should keep their natural
+recognizable object colors while fitting the quieter palette.
 
 Use the Day 1 lesson structure as the standard for future daily lessons: compact
 activity navigation, numbered journey, conversation, essential phrases,

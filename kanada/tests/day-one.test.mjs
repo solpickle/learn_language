@@ -134,7 +134,7 @@ test("Day 1 keeps legacy anchors and exposes them through Explore more", () => {
   assert.match(app, /target\.closest\("details"\)\?\.setAttribute\("open", ""\)/);
   assert.match(app, /essentialAnswers/);
   assert.match(app, /localStorage\.setItem\(storeKey, JSON\.stringify\(\{\.\.\.previous, answers, essentialAnswers/);
-  assert.match(page, /app\.js\?v=warm-heritage-20261205-r3/);
+  assert.match(page, /app\.js\?v=fresh-botanical-20261206/);
 });
 
 test("Day 1 uses the shared six-activity visual journey and responsive navigation", () => {

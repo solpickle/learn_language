@@ -1,8 +1,8 @@
 /* Styles are class-scoped; importing this file does not restyle existing pages. */
-.learn-shared-header{display:grid;gap:var(--learn-space-3);padding:var(--learn-space-5);color:#fff;background:var(--learn-brand);border-radius:var(--learn-radius-lg)}
+.learn-shared-header{display:grid;gap:var(--learn-space-3);padding:var(--learn-space-5);color:var(--learn-text);background:var(--learn-surface);border:1px solid var(--learn-border);border-left:4px solid var(--learn-brand);border-radius:var(--learn-radius-lg)}
 .learn-shared-header__top{display:flex;justify-content:space-between;align-items:center;gap:var(--learn-space-3)}
-.learn-shared-header a{color:inherit}.learn-shared-header__category{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#c7e2d9}
-.learn-shared-header h1{margin:0;font-size:clamp(1.5rem,5vw,1.75rem);line-height:1.25}.learn-shared-header__objective{margin:0;line-height:1.5}.learn-shared-header__meta{margin:0;padding-top:var(--learn-space-3);border-top:1px solid #ffffff45;color:#d9ebe5;font-size:.9rem}
+.learn-shared-header a{color:var(--learn-brand)}.learn-shared-header__category{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--learn-brand)}
+.learn-shared-header h1{margin:0;font-size:clamp(1.5rem,5vw,1.75rem);line-height:1.25}.learn-shared-header__objective{margin:0;line-height:1.5;color:var(--learn-muted)}.learn-shared-header__meta{margin:0;padding-top:var(--learn-space-3);border-top:1px solid var(--learn-border);color:var(--learn-muted);font-size:.9rem}
 .learn-audio-toolbar,.learn-audio-toolbar__controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--learn-space-2)}
 .learn-audio-toolbar label{display:grid;gap:2px;font-size:.85rem}.learn-audio-toolbar select{min-height:44px}.learn-audio-toolbar button{min-height:44px}.learn-audio-toolbar__status{flex-basis:100%;min-height:1.5em;margin:0;color:var(--learn-muted);font-size:.86rem}
 .learn-phrase-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--learn-space-3);align-items:center;padding:var(--learn-space-3);background:var(--learn-surface);border:1px solid var(--learn-border);border-radius:var(--learn-radius-md)}
@@ -15,3 +15,8 @@
 @media(max-width:400px){.learn-shared-conversation .learn-conversation-turn{width:92%;max-width:92%}}
 @media(prefers-reduced-motion:reduce){.learn-shared-header *,.learn-phrase-card *,.learn-pattern *,.learn-shared-conversation .learn-phrase-card__audio--icon{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .learn-pattern__segment[data-role="known-info"] small,.learn-pattern__segment[data-role="expression"] small,.learn-pattern__segment[data-role="action"] small{color:var(--learn-text)}
+
+/* Fresh Botanical interactive accents stay quiet on white learning surfaces. */
+.learn-shared-conversation .learn-conversation-turn .learn-phrase-card__audio--icon{border:1px solid #cfe5d6;background:#f0f8f2;color:var(--learn-brand)}
+.learn-shared-conversation .learn-conversation-turn .learn-phrase-card__audio--icon:hover{background:#e5f2e9;filter:none}
+.learn-section-nav a[aria-current="step"]{background:#e3f1e8;color:var(--learn-brand);font-weight:700}

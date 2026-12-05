@@ -18,7 +18,7 @@ This repository hosts the Kannada learning MVP at `kanada/` on GitHub Pages. The
 
 ## Visual and interaction style
 
-- Preserve the existing compact, calm visual language in `kanada/styles.css` and the day-specific styles: warm off-white background, dark green text/buttons, pale sage panels, subtle borders, modest radii, and restrained serif page headings.
+- Use the permanent Fresh Botanical palette from `kanada/shared/tokens.css` for completed and future lesson work: bright warm-white pages, white learning cards, charcoal text, moderate green primary actions, pale-mint selected states/audio controls, and restrained blue, sage, lavender, peach and amber learning accents. Reuse shared tokens; avoid large saturated green blocks.
 - Prefer short rows and dense, scannable sections over large cards or empty space. Keep spacing tight without making Kannada text hard to read.
 - Keep the main content around the existing 900px maximum width. Check laptop and 360–430px phone layouts. Horizontal section navigation may scroll on phones; primary actions must remain easy to find.
 - Use readable Kannada font fallbacks (`Nirmala UI`, `Noto Sans Kannada`, sans-serif), adequate line height, strong contrast, visible keyboard focus, and controls around 44px tall where practical.
