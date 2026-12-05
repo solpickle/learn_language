@@ -25,14 +25,15 @@ jobs:
       - name: Prepare static site
         shell: bash
         run: |
-          mkdir -p _site/kanada/audio _site/kanada/shared _site/kanada/day-1/audio _site/kanada/day-2/audio _site/kanada/day-3/audio _site/kanada/day-4/audio _site/kanada/day-5/audio _site/kanada/read/audio _site/kanada/numbers/audio _site/kanada/alphabet/audio
+          mkdir -p _site/kanada/audio _site/kanada/shared _site/kanada/assets/illustrations _site/kanada/day-1/audio _site/kanada/day-2/audio _site/kanada/day-3/audio _site/kanada/day-4/audio _site/kanada/day-5/audio _site/kanada/read/audio _site/kanada/numbers/audio _site/kanada/alphabet/audio
           cp index.html _site/index.html
           cp kanada/index.html kanada/styles.css kanada/app.js kanada/home-data.mjs kanada/phrases.mjs kanada/recorded.mjs kanada/quiz-feedback.mjs kanada/speech.mjs _site/kanada/
           cp kanada/shared/tokens.css kanada/shared/components.css kanada/shared/components.mjs kanada/shared/audio-ui.mjs _site/kanada/shared/
+          cp -r kanada/assets/illustrations/vocabulary _site/kanada/assets/illustrations/
           cp kanada/audio/*.mp3 _site/kanada/audio/
           cp kanada/day-1/index.html kanada/day-1/styles.css kanada/day-1/app.js kanada/day-1/content.mjs kanada/day-1/quiz-state.mjs _site/kanada/day-1/
           cp kanada/day-1/audio/*.mp3 kanada/day-1/audio/manifest.json _site/kanada/day-1/audio/
-          cp kanada/day-2/index.html kanada/day-2/styles.css kanada/day-2/app.js kanada/day-2/content.mjs _site/kanada/day-2/
+          cp kanada/day-2/index.html kanada/day-2/styles.css kanada/day-2/app.js kanada/day-2/content.mjs kanada/day-2/phrases.mjs kanada/day-2/quiz-state.mjs _site/kanada/day-2/
           cp kanada/day-2/audio/*.mp3 _site/kanada/day-2/audio/
           cp kanada/day-3/index.html kanada/day-3/styles.css kanada/day-3/app.js kanada/day-3/content.mjs _site/kanada/day-3/
           cp kanada/day-3/audio/*.mp3 _site/kanada/day-3/audio/

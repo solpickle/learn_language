@@ -3,33 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Day 2 · Want or don't want · Learn Kannada</title>
-  <meta name="description" content="Ask for water, tea or coffee in Kannada, and learn to decline an item using saved audio.">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../day-1/styles.css">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <title>Day 2 · Wants, needs and requests · Learn Kannada</title>
+  <meta name="description" content="Ask for what you need and make polite requests in everyday Kannada.">
+  <link rel="stylesheet" href="../shared/tokens.css?v=warm-heritage-20261205">
+  <link rel="stylesheet" href="../shared/components.css?v=warm-heritage-20261205">
+  <link rel="stylesheet" href="./styles.css?v=warm-heritage-20261205-r3">
+  <script type="module" src="./app.js?v=warm-heritage-20261205-r4"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to lesson</a>
-  <header><a href="../" aria-label="Home">Home</a><span>LEARN KANNADA · DAY 2</span></header>
+  <header><a href="../" aria-label="Home">Home</a><span>DAY 02 · WANTS &amp; REQUESTS</span></header>
   <main id="main">
-    <div class="day-head"><div><p class="eyebrow">DAY 2 OF 7 · 10 MINUTES</p><h1>Want it? Say so.</h1><p class="lead">Ask for water, choose tea or coffee, and politely decline what you do not want.</p></div><span class="badge">One useful pattern</span></div>
-    <nav class="day-nav" aria-label="Lesson sections"><a href="../" aria-label="Home">Home</a><a href="#phrases">Words & phrases</a><a href="#pattern">Pattern</a><a href="#dialogue">Dialogue</a><a href="#story">Story</a><a href="#quiz">Listen</a><a href="#mission">Mission</a><a href="../read/">Read Kannada ↗</a><a href="../day-3/">Day 3 →</a></nav>
-    <section class="lesson-tools" aria-label="Listening options"><label>Audio speed <select id="rate"><option value="0.6">0.6× · Slow</option><option value="0.8" selected>0.8× · Gentle</option><option value="1">1.0× · Normal</option></select></label><label class="check"><input type="checkbox" id="show-roman" checked> Show pronunciation</label><label class="check"><input type="checkbox" id="show-english" checked> Show English</label><button id="stop" class="secondary">■ Stop audio</button></section>
-    <p id="status" role="status" aria-live="polite">Tap ▶ to listen, then repeat aloud.</p>
-    <section id="phrases"><div class="section-heading"><h2>Three building blocks, five phrases</h2><span>Listen · repeat</span></div><div id="phrase-list"></div></section>
-    <section id="pattern" class="compact-panel"><div class="section-heading"><h2>Change one piece</h2><a class="read-link" href="../read/#word-neeru">Read these words →</a></div>
-      <div class="pattern-pieces"><div><a href="../read/#word-nanage" lang="kn">ನನಗೆ</a><span data-roman>nanage</span><small>to me</small></div><div><a href="../read/#word-neeru" lang="kn">ನೀರು</a><span data-roman>neeru</span><small>water · item</small></div><div><a href="../read/#word-beku" lang="kn">ಬೇಕು</a><span data-roman>beku</span><small>want / need</small></div></div>
-      <p><strong>ನನಗೆ ನೀರು ಬೇಕು</strong> <span data-roman>(Nanage neeru beku)</span> means “I want water.” Replace <a href="../read/#word-neeru" lang="kn">ನೀರು</a> (<span data-roman>neeru</span>, water) with <a href="../read/#word-chahaa" lang="kn">ಚಹಾ</a> (<span data-roman>chahaa</span>, tea) or <a href="../read/#word-kaafi" lang="kn">ಕಾಫಿ</a> (<span data-roman>kaafi</span>, coffee). Replace <a href="../read/#word-beku" lang="kn">ಬೇಕು</a> (<span data-roman>beku</span>) with <a href="../read/#word-beda" lang="kn">ಬೇಡ</a> (<span data-roman>beda</span>) to decline it.</p>
-      <p class="hint">Try it: <span lang="kn">ನನಗೆ ಚಹಾ ಬೇಡ</span> <span data-roman>· Nanage chahaa beda.</span> “I don't want tea.”</p>
+    <div id="lesson-header"></div>
+    <nav class="day-nav" aria-label="Lesson activities"><a href="../" aria-label="Home">Home</a><div id="day-nav-links"></div></nav>
+    <section class="lesson-overview" aria-label="Day 2 learning journey">
+      <div class="activity-map-heading"><h2>Your lesson</h2><span>6 activities · about 15 min</span></div>
+      <ol class="activity-list">
+        <li><a href="#conversation"><span class="activity-number">1</span><span><strong>Experience a real-life conversation</strong><small>Order a drink and ask for water.</small></span></a></li>
+        <li><a href="#phrases"><span class="activity-number">2</span><span><strong>Learn essential phrases</strong><small>Express wants, availability and requests.</small></span></a></li>
+        <li><a href="#patterns"><span class="activity-number">3</span><span><strong>Discover sentence patterns</strong><small>Change one piece to make a useful sentence.</small></span></a></li>
+        <li><a href="#replies"><span class="activity-number">4</span><span><strong>Understand common replies</strong><small>Hear what staff may ask and answer.</small></span></a></li>
+        <li><a href="#practice"><span class="activity-number">5</span><span><strong>Practice listening</strong><small>Choose the meaning you hear.</small></span></a></li>
+        <li><a href="#mission"><span class="activity-number">6</span><span><strong>Try a real-world mission</strong><small>Use a Kannada request in a café.</small></span></a></li>
+      </ol>
     </section>
-    <section id="dialogue"><div class="section-heading"><h2>At the drinks counter</h2><span>Tap each line</span></div><div id="dialogue-list"></div></section>
-    <section id="story"><div class="section-heading"><h2>Mini story: A simple choice</h2><span>Five short lines</span></div><div class="story-tools"><button id="play-story">▶ Play all</button><button id="stop-story" class="secondary">■ Stop</button><label>Story view <select id="story-mode"><option value="both">Kannada + translation</option><option value="kannada">Kannada focus</option><option value="audio">Audio first</option></select></label></div><div id="story-list"></div><button id="reveal-story" class="secondary" hidden>Reveal story text</button></section>
-    <section id="quiz" class="compact-panel"><h2>Listen and choose</h2><p>Play each clip before choosing its meaning. Your answer reveals the Kannada text.</p><div id="quiz-list"></div><p id="quiz-score" aria-live="polite"></p></section>
-    <section id="mission" class="compact-panel"><div class="section-heading"><h2>Today's mission</h2><a class="read-link" href="../read/#word-neeru">Read the words →</a></div><p>Practice a two-choice exchange with a friend, or say it aloud twice:</p><ol class="mission-steps"><li>Ask for water: <span lang="kn">ನನಗೆ ನೀರು ಬೇಕು</span> <span data-roman>(Nanage neeru beku)</span> · I want water</li><li>Decline tea: <span lang="kn">ನನಗೆ ಚಹಾ ಬೇಡ</span> <span data-roman>(Nanage chahaa beda)</span> · I don't want tea</li></ol><p>Then swap in coffee using the same pattern. In a real request, add <strong>ದಯವಿಟ್ಟು</strong> <span data-roman>(dayavittu, please)</span> to be polite.</p><button id="complete" disabled>Finish Day 2</button><p id="completion" role="status" aria-live="polite"></p></section>
-    <p class="review-note">New Kannada wording, romanization and generated speech still need review by a fluent speaker. English is a learning aid, not a word-for-word translation.</p>
+    <section class="lesson-tools" aria-label="Audio and display settings">
+      <div id="audio-toolbar"></div>
+      <label class="toggle"><input type="checkbox" id="show-roman" checked> Show pronunciation</label>
+      <label class="toggle"><input type="checkbox" id="show-english" checked> Show English</label>
+    </section>
+    <section id="conversation" class="lesson-section">
+      <div class="activity-title"><span class="activity-number">1</span><div><p class="eyebrow">REAL-LIFE SITUATION</p><h2>At a Bengaluru café</h2><p>Listen to a short order at a drinks counter.</p></div></div>
+      <p class="listen-instruction">Listen to the complete conversation once. Then listen again and repeat each sentence aloud.</p>
+      <div id="conversation-list"></div>
+      <button class="full-audio" id="play-conversation" type="button">▶ Listen to full conversation</button>
+    </section>
+    <section id="phrases" class="lesson-section">
+      <div class="activity-title"><span class="activity-number">2</span><div><p class="eyebrow">ESSENTIAL PHRASES</p><h2>Key phrases for expressing your needs</h2></div></div>
+      <div id="phrase-list" class="phrase-list"></div>
+      <p class="read-more">Read Kannada: <a href="../read/#word-neeru">water</a> · <a href="../read/#word-beku">want / need</a> · <a href="../read/#word-beda">decline</a> · <a href="../read/#word-chahaa">tea</a> · <a href="../read/#word-kaafi">coffee</a></p>
+    </section>
+    <section id="patterns" class="lesson-section">
+      <div class="activity-title"><span class="activity-number">3</span><div><p class="eyebrow">SENTENCE PATTERNS</p><h2>Build a useful sentence</h2><p>Change the item or preference; keep the pattern simple.</p></div></div>
+      <div id="patterns-list" class="patterns-list"></div>
+      <section class="builder-panel" aria-labelledby="builder-title">
+        <h3 id="builder-title">Build your own sentence</h3><p>Choose a familiar item, then say whether you want it.</p>
+        <div id="word-choices" class="word-choices" role="group" aria-label="Choose an item"></div>
+        <fieldset class="preference"><legend>Your preference</legend><label><input type="radio" name="preference" value="want" checked> I want</label><label><input type="radio" name="preference" value="decline"> I don't want</label></fieldset>
+        <div id="built-sentence" class="built-sentence" aria-live="polite"></div>
+      </section>
+    </section>
+    <section id="replies" class="lesson-section">
+      <div class="activity-title"><span class="activity-number">4</span><div><p class="eyebrow">COMMON QUESTIONS &amp; REPLIES</p><h2>Understand the other person</h2></div></div>
+      <div id="replies-list" class="replies-list"></div>
+      <p class="short-note">ಬೇಕಾ? (bekaa?) makes a yes-or-no question here. ಇದೆಯಾ? (ideyaa?) asks whether something is available.</p>
+    </section>
+    <section id="practice" class="lesson-section practice-panel">
+      <div class="activity-title"><span class="activity-number">5</span><div><p class="eyebrow">PRACTICE</p><h2>Listen and choose</h2></div></div>
+      <p>Play each clip, choose an answer, then listen again or change your choice.</p>
+      <div id="quiz-list"></div><p id="quiz-score" role="status" aria-live="polite"></p>
+      <button id="reset-practice" class="secondary" type="button">Practise again</button>
+    </section>
+    <section id="mission" class="lesson-section mission-panel">
+      <div class="activity-title"><span class="activity-number">6</span><div><p class="eyebrow">REAL-WORLD MISSION</p><h2>Order something in Kannada</h2></div></div>
+      <p>At a café or darshini, try saying one request. You can also practise it aloud first.</p>
+      <div class="mission-example"><img src="../assets/illustrations/vocabulary/tea.svg" alt="" width="38" height="38"><p lang="kn">ಒಂದು ಚಹಾ ಕೊಡಿ.</p><p>Ondu chahaa kodi.</p><strong>Please give me one tea.</strong><button id="mission-audio" class="secondary" type="button">▶ Listen</button></div>
+      <p>If it feels comfortable, ask for water too: <span lang="kn">ಸ್ವಲ್ಪ ನೀರು ಕೊಡಿ.</span> <span class="romanized">Swalpa neeru kodi.</span></p>
+      <label class="mission-check"><input id="mission-done" type="checkbox"> I tried a Kannada request</label>
+      <button id="complete" type="button" disabled>Finish Day 2</button><p id="completion" role="status" aria-live="polite"></p>
+    </section>
+    <details id="explore-more" class="explore-more">
+      <summary>Explore More <span>Original story, vocabulary and quiz</span></summary>
+      <section id="original-dialogue" class="lesson-section"><div class="section-heading"><h2>Original drinks-counter conversation</h2><span>From the earlier lesson</span></div><div id="original-dialogue-list"></div></section>
+      <section class="lesson-section"><div class="section-heading"><h2>Everyday words</h2><span>12 useful items</span></div><div id="word-list" class="word-list"></div></section>
+      <section id="story" class="lesson-section"><div class="section-heading"><h2>Mini story: A simple choice</h2><span>Original five lines</span></div><div class="story-tools"><button id="play-story" type="button">▶ Play story</button><select id="story-mode" aria-label="Story display"><option value="both">Kannada + translation</option><option value="kannada">Kannada focus</option><option value="audio">Audio first</option></select><button id="reveal-story" class="secondary" type="button" hidden>Reveal story text</button></div><div id="story-list"></div><details class="extra-quiz"><summary>Original listening quiz</summary><p>Your previous answers remain saved in this browser.</p><div id="legacy-quiz"></div></details></section>
+      <p class="review-note">Kannada wording, romanization and Bengali/Hindi comparisons are provided as learning aids and still need fluent-speaker review.</p>
+    </details>
   </main>
-  <footer>Day 2 · Progress stays in this browser. <a href="../">Home</a> · <a href="../day-1/">Day 1</a> · <a href="../read/">Read Kannada</a> · <a href="../day-3/">Day 3</a></footer>
+  <footer>Day 2 · Progress stays in this browser. <a href="../">Home</a> · <a href="../day-1/">Day 1</a> · <a href="../read/">Read Kannada</a></footer>
 </body>
 </html>

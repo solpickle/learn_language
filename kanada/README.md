@@ -4,7 +4,9 @@ A mobile-first Kannada learning app for adults who want to communicate in everyd
 
 The app is static HTML, CSS, and vanilla JavaScript ES modules. It uses GitHub Pages, browser-local progress, and committed Kannada MP3 recordings. No backend, account, or runtime TTS service is needed.
 
-Shared, scoped UI helpers for lesson headers, audio controls, phrase and conversation cards, patterns, section links and quiz framing live in [shared/](shared/). Day 1 is the integration pilot; other pages retain their existing rendering until individually migrated.
+Shared, scoped UI helpers and the permanent Warm Heritage color tokens for lesson headers, audio controls, phrase and chat-style conversation cards, patterns, section links and quiz framing live in [shared/](shared/). Home, Day 1 and Day 2 use the shared theme. Day 2 is the first later lesson migrated to the common numbered activity structure; Days 3–5 retain their existing lesson layouts until their planned redesign steps.
+
+Day 2 now teaches wants, availability and polite requests through a café conversation, sentence patterns, a small controlled vocabulary substitution exercise, five question-and-reply pairs, listening practice and a real-world mission. The user's earlier Day 2 dialogue, story, quiz, recordings and browser-local completion state remain available. Reusable vocabulary illustrations live in `assets/illustrations/vocabulary/` and are copied by the Pages workflow. See [ROADMAP.md](ROADMAP.md) for the current unmerged status.
 
 ## Available learning material
 
