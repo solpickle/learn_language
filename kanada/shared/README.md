@@ -7,7 +7,7 @@ change older page styles.
 ## Components
 
 - `createLessonHeader({href, linkLabel, category, title, objective, difficulty, duration})`
-- `createPhraseCard(phrase, {onPlay, audioBaseURL, audioPath, speaker, speakerRole})`
+- `createPhraseCard(phrase, {onPlay, audioBaseURL, audioPath, speaker, speakerRole})` renders the full-width standalone phrase card with its optional context and text audio button.
 - `createConversationCard(turns, {onPlay, audioBaseURL, audioPath})`
 - `createSentencePattern(segments, {explanation})`
 - `createSectionNavigation(items, {label})` filters out links whose target IDs do
@@ -20,6 +20,16 @@ change older page styles.
   create an audio engine. Reuse a lesson's current player or
   `createRecordedController` from `../recorded.mjs`. A lesson should mount one
   toolbar; its `rate`, `stop` and `status` IDs are stable for existing page code.
+
+Conversation turns use a chat-style presentation: the other speaker aligns left
+in blue and the learner aligns right in green, at about 85% of the container
+width (with wider bubbles on very narrow screens). Each turn has a circular,
+44px play control with an accessible name and playing state. The conversation
+renderer keeps speaker, Kannada, romanization and English, and omits phrase
+context already taught elsewhere. Keep standalone vocabulary and phrase cards
+full-width. The full-conversation action remains a separate, full-width,
+text-labelled lesson button. Use this distinction as the shared standard for
+actual dialogues in Days 1–5.
 
 Phrase fields are `id`, `kannada`, `roman`, `english`, optional `bengali`,
 `hindi`, `context` (or existing `note`), and optional `audio` / `audioUrl`.

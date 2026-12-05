@@ -1,8 +1,8 @@
 import {phrases, introductionPhrases, dialogue, essentialConversation, strangerPairs, story, questions, essentialPhrases, essentialPatterns, replyPairs, essentialQuestions} from "./content.mjs?v=day-1-review-fixes-20261205";
 import {restoreEssentialAnswers, essentialAnswersCount, LEGACY_INCORRECT_ANSWER} from "./quiz-state.mjs?v=day-1-review-fixes-20261205";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs";
-import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=day-1-redesign-20261205";
-import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=day-1-redesign-20261205";
+import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=chat-conversation-20261205-r2";
+import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=chat-conversation-20261205-r2";
 
 const $ = id => document.getElementById(id);
 const audioToolbar = mountAudioToolbar({container: $("audio-toolbar"), onRateChange: saveProgress, onStop: () => stopAudio()});
