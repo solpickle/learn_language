@@ -1,0 +1,28 @@
+name: Test Kannada pull requests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "kanada/**"
+      - ".github/workflows/test-kanada-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Kannada tests
+        run: node --test kanada/tests/*.test.mjs
+      - name: Check homepage modules
+        run: |
+          node --check kanada/app.js
+          node --check kanada/home-data.mjs

@@ -10,6 +10,8 @@
 
 # Spoken Kannada for Bengaluru --- V1 Planning Specification
 
+> **V2 direction:** `ROADMAP.md` tracks the approved incremental “Survive in Bengaluru — Learn Kannada” expansion. This original plan remains historical context; new work follows the roadmap and repository-root `AGENTS.md`.
+
 > **Published — 2026-11-25:** Day 4's auto pickup exchange is live from PR #20; Pages run [45660301987](https://github.com/solpickle/learn_language/actions/runs/45660301987) succeeded. Added the Spice Garden ↔ Smahitha Maruthi Homes landmark exchange, the user-supplied Chinnapannahalli Road turn, five saved Sapna MP3s, `hattira` (near) in Read Kannada, and a new question. The live route recording and sight-word recording both played through in browser review. Read Kannada now has 49 words and 17 questions. All 36 project tests passed. The Kannada Abhivrudhi Pradhikara course is cited through Lesson 9, pp. 73–75. Fluent-speaker review and user phone feedback remain open.
 
 > **Day 5 published — 2026-11-25:** PR #23 merged `feature/day-5-review`; Pages run [45666697799](https://github.com/solpickle/learn_language/actions/runs/45666697799) passed. The review lesson is live at [Day 5](https://solpickle.github.io/learn_language/kanada/day-5/). It asks for directions to a vegetable shop, then reuses familiar phrases to buy half a kilo of tomatoes. It includes a pattern recap, five-line story, six mixed listening questions, and a mission. All 39 project tests passed; the published page and cross-day Sapna audio were verified in browser. Fluency review and user phone feedback remain open.

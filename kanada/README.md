@@ -1,13 +1,18 @@
-# Kannada Everyday
+# Survive in Bengaluru — Learn Kannada
 
-A compact static Kannada app at `/kanada/`, with lessons for
-[Day 1](day-1/), [Day 2](day-2/) and [Day 3](day-3/) plus a [Read Kannada](read/) bridge. Saved
-MP3s play without an installed Kannada voice or a runtime TTS service.
+A mobile-first Kannada learning app for adults who want to communicate in everyday Bengaluru situations. The learning path starts with listening and speaking through practical conversations; reading Kannada supports that goal without being a prerequisite.
 
-Each lesson has reusable phrases, a short exchange and story, listening practice,
-and browser-local completion. Kannada wording and generated pronunciation still
-need fluent-speaker review.
+The app is static HTML, CSS, and vanilla JavaScript ES modules. It uses GitHub Pages, browser-local progress, and committed Kannada MP3 recordings. No backend, account, or runtime TTS service is needed.
 
-Serve the repository root over HTTP and open `/kanada/`. Run
-`node --test kanada/tests/*.test.mjs`. See [dev_setup.md](dev_setup.md) for
-generation and deployment, and [plan.md](plan.md) for the seven-day checklist.
+## Available learning material
+
+- Daily lessons: [Day 1](day-1/) through [Day 5](day-5/).
+- Conversation practice in the Day 5 scenarios.
+- [Read Kannada](read/) for sight words and recognition practice.
+- [Kannada Alphabet](alphabet/) for letters and vowel combinations.
+- [Kannada Numbers](numbers/) for digits, spoken numbers, and counting.
+- Home dashboard with saved progress, a recorded survival phrase, and direct navigation.
+
+Building blocks, bilingual articles, and expanded practice are planned, not yet available. Kannada wording, romanization, and generated pronunciation continue to need fluent-speaker review.
+
+Serve the repository root over HTTP and open `/kanada/`. Run `node --test kanada/tests/*.test.mjs`. See [dev_setup.md](dev_setup.md), the historical [plan.md](plan.md), and the active [ROADMAP.md](ROADMAP.md).

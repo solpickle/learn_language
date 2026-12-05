@@ -3,37 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learn Kannada · Home</title>
-  <meta name="description" content="Listen to useful Kannada phrases, then continue with beginner lessons.">
+  <meta name="description" content="Learn practical Kannada for everyday life in Bengaluru through useful conversations, listening, and reading.">
+  <meta name="theme-color" content="#124e43">
+  <title>Survive in Bengaluru — Learn Kannada</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header><a href="./" aria-label="Home">Home</a><span>LEARN KANNADA</span></header>
-  <main id="main">
-    <section class="intro">
-      <p class="eyebrow">FIRST, LET’S LISTEN · PROTOTYPE 01</p>
-      <h1>A little Kannada. A first conversation.</h1>
-      <p class="lead">Start here, then continue with Days 1–5 or practice reading Kannada.</p>
+  <main id="main" class="home-main">
+    <header class="home-hero">
+      <div class="brand-row"><a href="./" aria-label="Home">LEARN KANNADA</a><span class="kannada-brand" lang="kn">ಕನ್ನಡ</span></div>
+      <h1>Survive in Bengaluru</h1>
+      <p class="hero-lead">Learn the Kannada you need for everyday life.</p>
+      <p class="hero-motto">Listen · Understand · Speak · Read</p>
+    </header>
+
+    <section class="journey panel" aria-labelledby="journey-title">
+      <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+      <div class="journey-row">
+        <div><h2 id="journey-title">Loading your next lesson…</h2><p id="journey-meta" class="muted"></p></div>
+        <span class="journey-icon" aria-hidden="true">▷</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Daily lessons completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <p id="progress-label" class="muted">0 of 5 lessons completed</p>
+      <a id="journey-action" class="primary-action" href="./day-1/">Start learning <span aria-hidden="true">→</span></a>
     </section>
-    <div class="entry-links"><p class="lesson-link"><a href="./day-1/">Start Day 1 → Your first conversation</a></p><p class="lesson-link"><a href="./day-2/">Start Day 2 → Want or don't want</a></p><p class="lesson-link"><a href="./day-3/">Start Day 3 → Price and quantity</a></p><p class="lesson-link"><a href="./day-4/">Start Day 4 → Directions, auto, and bus</a></p><p class="lesson-link"><a href="./day-5/">Start Day 5 → Review and mini conversation</a></p><p class="lesson-link"><a href="./read/">Read Kannada → Sight words and letter forms</a></p><p class="lesson-link"><a href="./alphabet/">Kannada Alphabet → vowels, consonants, and syllables</a></p><p class="lesson-link"><a href="./numbers/">Kannada Numbers → digits, words, and counting</a></p></div>
-    <section class="audio-tools" aria-label="Audio controls">
-      <p class="voice-note">Voice: Kannada Sapna recordings.</p>
-      <label>Speaking speed<select id="rate"><option value="0.6">0.6× · Slow</option><option value="0.8" selected>0.8× · Gentle</option><option value="1">1.0× · Normal</option></select></label>
-      <button id="stop" class="secondary" type="button" hidden disabled>■ Stop audio</button>
-      <p id="playback-status" role="status" aria-live="polite">Tap Listen on a phrase to hear it.</p>
+
+    <section aria-labelledby="explore-title">
+      <h2 class="section-title" id="explore-title">Explore Kannada</h2>
+      <div class="explore-grid">
+        <a class="explore-tile tile-lessons" href="#daily-lessons"><span class="tile-icon" aria-hidden="true">♧</span><strong>Daily lessons</strong><span>Learn step by step</span><small>5 lessons</small></a>
+        <a class="explore-tile tile-talk" href="./day-5/#scenarios"><span class="tile-icon" aria-hidden="true">▢</span><strong>Conversations</strong><span>Real Bengaluru situations</span><small>11 situations</small></a>
+        <div class="explore-tile tile-blocks unavailable" aria-disabled="true"><span class="tile-icon" aria-hidden="true">▦</span><strong>Building blocks</strong><span>Verbs and grammar</span><small>Coming soon</small></div>
+        <a class="explore-tile tile-reading" href="#reading-modules"><span class="tile-icon" aria-hidden="true">文</span><strong>Learn to read</strong><span>Script and numbers</span><small>3 modules</small></a>
+        <div class="explore-tile tile-stories unavailable" aria-disabled="true"><span class="tile-icon" aria-hidden="true">◫</span><strong>Read &amp; listen</strong><span>Stories and articles</span><small>Coming soon</small></div>
+        <div class="explore-tile tile-practice unavailable" aria-disabled="true"><span class="tile-icon" aria-hidden="true">◉</span><strong>Practice</strong><span>Test your knowledge</span><small>Coming soon</small></div>
+      </div>
+
+    <section id="daily-lessons" aria-labelledby="lessons-title">
+      <h2 class="section-title" id="lessons-title">Daily lessons</h2>
+      <div id="lesson-list" class="lesson-list"></div>
     </section>
-    <section aria-labelledby="phrases-heading">
-      <div class="section-heading"><h2 id="phrases-heading">Five phrases to try</h2><span>Listen · Repeat</span></div>
-      <div id="phrases"></div>
+
+    <section id="reading-modules" aria-labelledby="reading-title">
+      <h2 class="section-title" id="reading-title">Learn to read</h2>
+      <div class="reading-list">
+        <a href="./read/"><strong>Read Kannada</strong><span>Recognize familiar words.</span><span aria-hidden="true">→</span></a>
+        <a href="./alphabet/"><strong>Kannada Alphabet</strong><span>Learn letters and vowel combinations.</span><span aria-hidden="true">→</span></a>
+        <a href="./numbers/"><strong>Kannada Numbers</strong><span>Understand digits and counting.</span><span aria-hidden="true">→</span></a>
+      </div>
     </section>
-    <aside class="testing-note">
-      <h2>Does it sound right?</h2>
-      <p>Listen at all three speeds. Is each word clear? Does the pronunciation sound natural? Try the same page on your phone once it’s hosted.</p>
-      <p>These are prototype phrases awaiting language and pronunciation review. Romanization is a reading aid. Generated audio still needs pronunciation review by a fluent Kannada speaker.</p>
-    </aside>
+    </section>
+
+    <section aria-labelledby="quick-phrase-title">
+      <div class="section-heading"><h2 id="quick-phrase-title">Quick survival phrase</h2></div>
+      <article class="phrase-card panel">
+        <div class="phrase-content">
+          <h3 lang="kn">ದಯವಿಟ್ಟು ನಿಧಾನವಾಗಿ ಮಾತಾಡಿ</h3>
+          <p class="romanized">Dayavittu nidhaanavaagi maataadi</p>
+          <p>Please speak slowly.</p>
+        </div>
+        <button id="play-phrase" class="icon-button" type="button" aria-label="Play: Please speak slowly">◖))</button>
+        <p class="phrase-context">Useful when someone speaks too quickly.</p>
+      </article>
+      <p class="voice-note">Voice: Kannada Sapna recording.</p>
+      <div class="phrase-controls">
+        <label for="rate">Speaking speed</label>
+        <select id="rate"><option value="0.6">0.6×</option><option value="0.8" selected>0.8×</option><option value="1">1.0×</option></select>
+        <button id="stop" class="secondary stop-audio" type="button" hidden disabled>Stop audio</button>
+      </div>
+      <p id="playback-status" class="muted audio-status" role="status" aria-live="polite">Tap play to hear the saved Kannada recording.</p>
+    </section>
+
+    <section class="language-bridge panel" aria-labelledby="bridge-title">
+      <h2 id="bridge-title">Learn through languages you know</h2>
+      <p class="language-list"><span lang="bn">বাংলা</span> · <span lang="hi">हिन्दी</span> · English</p>
+      <p>Use familiar language patterns to understand Kannada. Bengali and Hindi sentence structures can offer helpful comparisons as you learn.</p>
+      <div class="bridge-example">
+        <p>English: I want water.</p>
+        <p lang="bn">Bengali: আমার জল চাই।</p>
+        <p lang="hi">Hindi: मुझे पानी चाहिए।</p>
+        <p lang="kn">Kannada: ನನಗೆ ನೀರು ಬೇಕು.</p>
+        <p class="romanized">Romanization: Nanage neeru beku.</p>
+      </div>
+    </section>
+
+    <footer class="home-footer"><span>Survive in Bengaluru · Learn Kannada</span><a href="#main">Back to top ↑</a></footer>
   </main>
-  <footer><a href="./">Home</a> · Days 1–5 are ready; Days 6–7 are next.</footer>
+  <nav class="mobile-nav" aria-label="Main navigation">
+    <a href="#main" aria-current="page"><span aria-hidden="true">⌂</span>Home</a>
+    <a href="#daily-lessons"><span aria-hidden="true">♧</span>Learn</a>
+    <a href="./day-5/#scenarios"><span aria-hidden="true">▢</span>Talk</a>
+    <a href="#reading-modules"><span aria-hidden="true">文</span>Read</a>
+  </nav>
 </body>
 </html>

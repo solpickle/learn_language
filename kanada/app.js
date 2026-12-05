@@ -1,55 +1,63 @@
-import { createRecordedController } from "./recorded.mjs";
-import { phrases } from "./phrases.mjs";
+import {createRecordedController} from "./recorded.mjs";
+import {getLessonProgress, lessons, quickPhrase} from "./home-data.mjs";
 
-const rateSelect = document.querySelector("#rate");
-const stopButton = document.querySelector("#stop");
-const playbackStatus = document.querySelector("#playback-status");
+const $ = selector => document.querySelector(selector);
+const journeyTitle = $("#journey-title");
+const journeyMeta = $("#journey-meta");
+const journeyAction = $("#journey-action");
+const progressLabel = $("#progress-label");
+const progressFill = $("#progress-fill");
+const progressBar = $("[role=progressbar]");
+const lessonList = $("#lesson-list");
+
+const progress = getLessonProgress(key => localStorage.getItem(key));
+progressLabel.textContent = `${progress.completedCount} of ${progress.total} lessons completed`;
+progressBar.setAttribute("aria-valuemax", String(progress.total));
+progressBar.setAttribute("aria-valuenow", String(progress.completedCount));
+progressFill.style.width = `${progress.completedCount / progress.total * 100}%`;
+if (progress.allComplete) {
+  journeyTitle.textContent = "You’ve completed the daily lessons";
+  journeyMeta.textContent = "Review any lesson whenever you like.";
+  journeyAction.href = "#daily-lessons";
+  journeyAction.innerHTML = 'Review lessons <span aria-hidden="true">→</span>';
+} else {
+  const next = progress.nextLesson;
+  journeyTitle.textContent = next.title;
+  journeyMeta.textContent = `Day ${next.day} · Daily lesson`;
+  journeyAction.href = next.href;
+  journeyAction.innerHTML = `${progress.completedCount ? "Continue learning" : "Start learning"} <span aria-hidden="true">→</span>`;
+}
+
+for (const lesson of lessons) {
+  const link = document.createElement("a");
+  link.href = lesson.href;
+  link.className = "lesson-row";
+  const label = document.createElement("span");
+  label.innerHTML = `<strong>Day ${lesson.day}</strong><span>${lesson.title}</span>`;
+  const status = document.createElement("span");
+  status.className = "lesson-status";
+  if (progress.completedDays.has(lesson.day)) {
+    status.textContent = "Completed";
+    status.setAttribute("aria-label", "Completed");
+  } else {
+    status.textContent = "Open →";
+  }
+  link.append(label, status);
+  lessonList.append(link);
+}
+
+const rate = $("#rate");
+const stop = $("#stop");
+const playbackStatus = $("#playback-status");
 function report(event) {
   playbackStatus.textContent = event.message;
-  const playing = event.state === "playing";
-  stopButton.hidden = !playing;
-  stopButton.disabled = !playing;
-  document.querySelectorAll(".phrase").forEach(card => {
-    card.classList.toggle("playing", playing && card.dataset.id === event.id);
-  });
+  const playing = event.state === "playing" || event.state === "loading";
+  stop.hidden = !playing;
+  stop.disabled = !playing;
 }
-const recordings = createRecordedController(() => new Audio(), report);
-const phraseList = document.querySelector("#phrases");
-phrases.forEach((phrase, index) => {
-  const card = document.createElement("article");
-  card.className = "phrase";
-  card.dataset.id = phrase.id;
-  // Content is authored locally; use textContent so future data stays inert.
-  const number = document.createElement("span");
-  number.className = "number";
-  number.textContent = String(index + 1).padStart(2, "0");
-  const copy = document.createElement("div");
-  const kannada = document.createElement("h3");
-  kannada.lang = "kn";
-  kannada.textContent = phrase.kannada;
-  const roman = document.createElement("p");
-  roman.className = "romanized";
-  roman.textContent = phrase.romanized;
-  const english = document.createElement("p");
-  english.className = "meaning";
-  english.textContent = phrase.english;
-  const context = document.createElement("p");
-  context.className = "hint";
-  context.textContent = phrase.context;
-  copy.append(kannada, roman, english, context);
-  const play = document.createElement("button");
-  play.className = "play";
-  play.textContent = "▶ Listen";
-  play.setAttribute("aria-label", "Listen: " + phrase.english);
-  play.addEventListener("click", () => {
-    recordings.play(new URL("./audio/" + phrase.id + ".mp3", import.meta.url).href, Number(rateSelect.value), phrase.id);
-  });
-  card.append(number, copy, play);
-  phraseList.append(card);
+const audio = createRecordedController(() => new Audio(), report);
+$("#play-phrase").addEventListener("click", () => {
+  audio.play(new URL(quickPhrase.audio, import.meta.url).href, Number(rate.value), quickPhrase.id);
 });
-rateSelect.addEventListener("change", () => {
-  recordings.stop(false);
-  report({state:"idle",message:"Speed changed. Tap Listen to hear it."});
-});
-stopButton.addEventListener("click", () => recordings.stop());
-window.addEventListener("pagehide", () => recordings.stop(false));
+stop.addEventListener("click", () => audio.stop());
+window.addEventListener("pagehide", () => audio.stop(false));

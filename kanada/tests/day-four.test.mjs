@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, readdirSync, statSync} from "node:fs";
 import {phrases, dialogue, scenarios, story, questions, audioItems} from "../day-4/content.mjs";
+import {lessons} from "../home-data.mjs";
 
 const root = new URL("../day-4/", import.meta.url);
 
@@ -54,7 +55,8 @@ test("Day 4 links from Home and Read Kannada and publishes the full page", () =>
   const workflow = readFileSync(new URL("../../.github/workflows/publish.yml", root), "utf8");
   assert.match(page, /href="\.\.\/" aria-label="Home">Home/);
   assert.match(page, /href="\.\.\/" aria-label="Home">Home/);
-  assert.match(home, /href="\.\/day-4\/">Start Day 4/);
+  assert.ok(home.includes('href="#daily-lessons"'));
+  assert.equal(lessons.find(item => item.day === 4).href, "./day-4/");
   assert.match(reading, /href="\.\.\/day-4\/">Day 4/);
   assert.match(page, /Find your way around Bengaluru/);
   assert.match(page, /id="scenarios"/);

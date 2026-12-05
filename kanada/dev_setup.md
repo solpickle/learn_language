@@ -14,6 +14,8 @@
 
 # Kannada app development setup
 
+> **V2 homepage foundation — 2026-12-05:** Step 01 redesigns Home for “Survive in Bengaluru — Learn Kannada,” keeps completion in the existing five lesson localStorage keys, and reuses Day 1’s `slowly.mp3`. The app remains static HTML/CSS/ES modules. See [ROADMAP.md](ROADMAP.md) for future work; do not implement Step 02 until this step is reviewed.
+
 > **Day 1 bus-stop update published — 2026-11-26:** PR #27 merged as `c23028b`; Pages run [45676489959](https://github.com/solpickle/learn_language/actions/runs/45676489959) passed. Follow-up PRs #28 and #29 fixed stale module caching and ensured all five pair profiles render; Pages runs 45677235325 and 45677518128 passed. The live [Day 1 page](https://solpickle.github.io/learn_language/kanada/day-1/) has the two-way stranger conversation and five expandable age/gender/student/work profiles. Twenty-one new `kn-IN-SapnaNeural` recordings are included in the Day 1 manifest. Read Kannada has 69 total sight words, 27 grouped under Day 1. All 42 project tests passed; fresh-page review confirmed all five profiles, and live Sapna recording playback succeeded. Fluent-speaker review and user phone feedback remain open.
 
 > **Latest published update — 2026-11-25:** Day 5's scope correction is live. PR #25 merged as `38bffa2`; Pages run 45670566281 passed. It adds all 11 requested practical conversations, saved Sapna MP3s, nine Day 5 sight words, and expanded Read Kannada coverage. The public Day 5 page and phrase playback were verified. All 40 project tests and JavaScript syntax checks passed. See `plan.md` for the checklist. Fluent-speaker review and user phone feedback remain open.
