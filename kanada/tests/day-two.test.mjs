@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,statSync} from "node:fs";
-import {allAudioItems,conversation,dialogue,essentialQuestions,legacyAudioItems,patternExamples,phrases,questions,replies,story,vocabulary} from "../day-2/content.mjs";
+import {allAudioItems,buildPreferenceSentence,conversation,dialogue,essentialQuestions,legacyAudioItems,patternExamples,phrases,questions,replies,story,vocabulary} from "../day-2/content.mjs";
 import {essentialQuestionsComplete,restoreEssentialSelections} from "../day-2/quiz-state.mjs";
 
 const root=new URL("../day-2/",import.meta.url), manifest=JSON.parse(readFileSync(new URL("audio/manifest.json",root),"utf8"));
@@ -32,6 +32,8 @@ test("sentence-pattern roles describe meaning without forcing subject labels",()
   assert.ok(patternExamples[0].segments.some(segment=>segment.kannada==="ನನಗೆ"&&segment.meaning.includes("To me")));
   assert.match(patternExamples[2].bridge,/Hindi/);
   assert.match(patternExamples[3].bridge,/polite request/);
+  assert.match(patternExamples[3].bridge,/ಬೇಕು communicates what you want; ಕೊಡಿ asks/);
+  assert.doesNotMatch(patternExamples[3].bridge,/ಬೇಕു/);
 });
 
 test("word substitution maps supported combinations only to exact sentence recordings",()=>{
@@ -43,6 +45,25 @@ test("word substitution maps supported combinations only to exact sentence recor
   for(const word of ["haalu","oota","sakkare"])assert.ok(words[word]);
   const script=readFileSync(new URL("app.js",root),"utf8");
   assert.match(script,/if\(audioId\)/); // no playback control for an unrecorded combination
+});
+
+test("sentence builder output uses canonical Kannada spelling and aligned translations",()=>{
+  const words=Object.fromEntries(vocabulary.map(word=>[word.id,word]));
+  assert.equal(buildPreferenceSentence(words.neeru,"want").kannada,"ನನಗೆ ನೀರು ಬೇಕು");
+  assert.equal(buildPreferenceSentence(words.neeru,"decline").kannada,"ನನಗೆ ನೀರು ಬೇಡ");
+  assert.equal(buildPreferenceSentence(words.kaafi,"want").kannada,"ನನಗೆ ಕಾಫಿ ಬೇಕು");
+  assert.equal(buildPreferenceSentence(words.kaafi,"decline").kannada,"ನನಗೆ ಕಾಫಿ ಬೇಡ");
+  const expectedEndings={want:"ಬೇಕು",decline:"ಬೇಡ"};
+  for(const word of vocabulary)for(const preference of ["want","decline"]){
+    const sentence=buildPreferenceSentence(word,preference), wantsItem=preference==="want";
+    assert.equal(sentence.kannada,`ನನಗೆ ${word.kannada} ${expectedEndings[preference]}`);
+    assert.equal(sentence.roman,`Nanage ${word.roman.toLowerCase()} ${wantsItem?"beku":"beda"}.`);
+    const englishItem=word.id==="oota"?"a meal":word.english.toLowerCase();
+    assert.equal(sentence.english,wantsItem?`I want ${englishItem}.`:`I don't want ${englishItem}.`);
+    assert.equal(sentence.bengali,`আমার ${word.bengali} চাই${wantsItem?"।":" না।"}`);
+    assert.equal(sentence.hindi,`मुझे ${word.hindi} ${wantsItem?"चाहिए।":"नहीं चाहिए।"}`);
+  }
+  assert.throws(()=>buildPreferenceSentence(words.neeru,"maybe"),/preference must be/);
 });
 
 test("new practice stores stable selections and restores the old boolean prototype",()=>{

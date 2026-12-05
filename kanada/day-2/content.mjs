@@ -47,7 +47,7 @@ export const patternExamples = [
   {id:"want",title:"Want or need",kannada:"ನನಗೆ + item + ಬೇಕು",roman:"Nanage + item + beku",english:"I want or need an item.",segments:[{kannada:"ನನಗೆ",roman:"Nanage",meaning:"To me / experiencer",role:"person"},{kannada:"ನೀರು",roman:"Neeru",meaning:"Water / desired item",role:"object"},{kannada:"ಬೇಕು",roman:"Beku",meaning:"Want or need",role:"expression"}],example:"ನನಗೆ ನೀರು ಬೇಕು",exampleRoman:"Nanage neeru beku",exampleEnglish:"I want water.",bridge:"Hindi मुझे (mujhe) is a useful approximate bridge for ನನಗೆ (nanage) here. ಬೇಕು can mean want or need depending on context; these are not exact word-for-word equivalents."},
   {id:"decline",title:"Do not want",kannada:"ನನಗೆ + item + ಬೇಡ",roman:"Nanage + item + beda",english:"I do not want an item.",segments:[{kannada:"ನನಗೆ",roman:"Nanage",meaning:"To me / experiencer",role:"person"},{kannada:"ಕಾಫಿ",roman:"Kaafi",meaning:"Coffee / desired item",role:"object"},{kannada:"ಬೇಡ",roman:"Beda",meaning:"Not wanted",role:"expression"}],example:"ನನಗೆ ಕಾಫಿ ಬೇಡ",exampleRoman:"Nanage kaafi beda",exampleEnglish:"I don't want coffee.",bridge:"In this pattern, change ಬೇಕು to ಬೇಡ for the opposite preference. ಬೇಡ is not a universal negative for every Kannada verb."},
   {id:"availability",title:"Ask if something is available",kannada:"item + ಇದೆಯಾ?",roman:"item + ideyaa?",english:"Is the item available?",segments:[{kannada:"ನೀರು",roman:"Neeru",meaning:"Water / known information",role:"topic"},{kannada:"ಇದೆಯಾ?",roman:"Ideyaa?",meaning:"Is it there?",role:"expression"}],example:"ನೀರು ಇದೆಯಾ?",exampleRoman:"Neeru ideyaa?",exampleEnglish:"Is water available?",bridge:"ಇದೆಯಾ? asks if it is there; ಇದೆ says it is there; ಇಲ್ಲ says it is not there. Bengali জল আছে? / জল আছে। / জল নেই। Hindi पानी है क्या? / पानी है। / पानी नहीं है। ಇದೆ is shown with simple examples; agreement can vary."},
-  {id:"request",title:"Make a polite request",kannada:"item + ಕೊಡಿ",roman:"item + kodi",english:"Please give me the item.",segments:[{kannada:"ಸ್ವಲ್ಪ ನೀರು",roman:"Swalpa neeru",meaning:"Some water / item",role:"object"},{kannada:"ಕೊಡಿ",roman:"Kodi",meaning:"Please give",role:"expression"}],example:"ಸ್ವಲ್ಪ ನೀರು ಕೊಡಿ",exampleRoman:"Swalpa neeru kodi",exampleEnglish:"Please give me some water.",bridge:"ಬೇಕુ communicates what you want; ಕೊಡಿ asks another person to give it. ಕೊಡಿ is a polite request form; other verb forms are outside this lesson."}
+  {id:"request",title:"Make a polite request",kannada:"item + ಕೊಡಿ",roman:"item + kodi",english:"Please give me the item.",segments:[{kannada:"ಸ್ವಲ್ಪ ನೀರು",roman:"Swalpa neeru",meaning:"Some water / item",role:"object"},{kannada:"ಕೊಡಿ",roman:"Kodi",meaning:"Please give",role:"expression"}],example:"ಸ್ವಲ್ಪ ನೀರು ಕೊಡಿ",exampleRoman:"Swalpa neeru kodi",exampleEnglish:"Please give me some water.",bridge:"ಬೇಕು communicates what you want; ಕೊಡಿ asks another person to give it. ಕೊಡಿ is a polite request form; other verb forms are outside this lesson."}
 ];
 
 export const vocabulary = [
@@ -58,6 +58,24 @@ export const vocabulary = [
   {id:"oota",kannada:"ಊಟ",roman:"Oota",english:"Meal",bengali:"খাবার",hindi:"खाना",image:"meal"},
   {id:"sakkare",kannada:"ಸಕ್ಕರೆ",roman:"Sakkare",english:"Sugar",bengali:"চিনি",hindi:"चीनी",image:"sugar"}
 ];
+
+// The builder uses one canonical Kannada ending across its display and pattern blocks.
+export function buildPreferenceSentence(word, preference) {
+  if (preference !== "want" && preference !== "decline") throw new TypeError("preference must be 'want' or 'decline'");
+  const wantsItem = preference === "want";
+  const englishItem = word.id === "oota" ? "a meal" : word.english.toLowerCase();
+  const ending = wantsItem ? "ಬೇಕು" : "ಬೇಡ";
+  return {
+    kannada: `ನನಗೆ ${word.kannada} ${ending}`,
+    roman: `Nanage ${word.roman.toLowerCase()} ${wantsItem ? "beku" : "beda"}.`,
+    english: wantsItem ? `I want ${englishItem}.` : `I don't want ${englishItem}.`,
+    bengali: `আমার ${word.bengali} চাই${wantsItem ? "।" : " না।"}`,
+    hindi: `मुझे ${word.hindi} ${wantsItem ? "चाहिए।" : "नहीं चाहिए।"}`,
+    ending,
+    endingRoman: wantsItem ? "Beku" : "Beda",
+    endingMeaning: wantsItem ? "Want" : "Not wanted"
+  };
+}
 
 export const replies = [
   {id:"what", turns:[spoken("what-want","Staff","Nimage enu beku?","What would you like?"),spoken("water-want","You","Nanage neeru beku.","I want water.")]},

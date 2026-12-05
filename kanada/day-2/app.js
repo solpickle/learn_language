@@ -1,5 +1,5 @@
 import {createAudioToolbar,createConversationCard,createLessonHeader,createPhraseCard,createQuizQuestionFrame,createSectionNavigation,createSentencePattern} from "../shared/components.mjs?v=warm-heritage-20261205-r2";
-import {allAudioItems,conversation,dialogue,essentialQuestions,legacyAudioItems,patternExamples,phrases,questions,replies,story,vocabulary} from "./content.mjs?v=warm-heritage-20261205-r3";
+import {allAudioItems,buildPreferenceSentence,conversation,dialogue,essentialQuestions,legacyAudioItems,patternExamples,phrases,questions,replies,story,vocabulary} from "./content.mjs?v=warm-heritage-20261205-r4";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs?v=warm-heritage-20261205-r3";
 import {essentialQuestionsComplete,restoreEssentialSelections} from "./quiz-state.mjs?v=warm-heritage-20261205-r3";
 
@@ -66,14 +66,27 @@ for(const word of vocabulary){const button=el("button","word-choice");button.typ
   const image=document.createElement("img");image.src=`../assets/illustrations/vocabulary/${word.image}.svg`;image.alt="";image.width=36;image.height=36;
   const kn=el("span","word-choice__kn",word.kannada);kn.lang="kn";button.append(image,kn,el("span","",word.english));button.addEventListener("click",()=>{selectedWord=word;renderBuilder();});$("word-choices").append(button);
 }
-function renderBuilder(){const want=document.querySelector('input[name="preference"]:checked').value==="want", ending=want?"ಬೇಕુ":"ಬೇಡ", english=want?`I want ${selectedWord.english.toLowerCase()}.`:`I don't want ${selectedWord.english.toLowerCase()}.`;
+function renderBuilder(){
+  const want=document.querySelector('input[name="preference"]:checked').value==="want";
+  const sentence=buildPreferenceSentence(selectedWord,want?"want":"decline");
   document.querySelectorAll(".word-choice").forEach((button,index)=>button.setAttribute("aria-pressed",vocabulary[index]===selectedWord?"true":"false"));
-  const root=$("built-sentence");root.replaceChildren();const script=el("p","built-sentence__kn",`ನನಗೆ ${selectedWord.kannada} ${ending}`);script.lang="kn";const roman=el("p","romanized",`Nanage ${selectedWord.roman.toLowerCase()} ${want?"beku":"beda"}.`);roman.dataset.roman="";const meaning=el("p","meaning",english);meaning.dataset.english="";root.append(script,roman,meaning);
-  const bridge=el("div","builder-bridge");bridge.append(el("span","",`বাংলা: আমার ${selectedWord.bengali} চাই${want?"।":" না।"}`),document.createElement("br"),el("span","",`हिन्दी: मुझे ${selectedWord.hindi} ${want?"चाहिए।":"नहीं चाहिए।"}`));bridge.children[0].lang="bn";bridge.children[2].lang="hi";root.append(bridge);
+  const root=$("built-sentence");root.replaceChildren();
+  const script=el("p","built-sentence__kn",sentence.kannada);script.lang="kn";
+  const roman=el("p","romanized",sentence.roman);roman.dataset.roman="";
+  const meaning=el("p","meaning",sentence.english);meaning.dataset.english="";
+  root.append(script,roman,meaning);
+  const bridge=el("div","builder-bridge");
+  bridge.append(el("span","","বাংলা: "+sentence.bengali),document.createElement("br"),el("span","","हिन्दी: "+sentence.hindi));
+  bridge.children[0].lang="bn";bridge.children[2].lang="hi";root.append(bridge);
   const map={neeru:{want:"water-want",decline:"water-no"},chahaa:{want:"tea-want",decline:"tea-no"},kaafi:{want:"coffee-want",decline:"coffee-no"}};
   const audioId=map[selectedWord.id]?.[want?"want":"decline"];
-  if(audioId){const button=el("button","secondary builder-audio","▶ Listen to this sentence");button.type="button";button.setAttribute("aria-label",`Play ${english}`);button.addEventListener("click",()=>playId(audioId,root));root.append(button);}
-  const segments=document.createElement("div");segments.className="builder-segments";for(const [kn,rom,meaning,role] of [["ನನಗೆ","Nanage","To me","person"],[selectedWord.kannada,selectedWord.roman,selectedWord.english,"object"],[ending,want?"Beku":"Beda",want?"Want":"Not wanted","expression"]]){const block=el("div",`builder-segment builder-segment--${role}`);const k=el("span","",kn);k.lang="kn";block.append(k,el("span","romanized",rom),el("small","",meaning));segments.append(block);}root.append(segments);
+  if(audioId){const button=el("button","secondary builder-audio","▶ Listen to this sentence");button.type="button";button.setAttribute("aria-label","Play "+sentence.english);button.addEventListener("click",()=>playId(audioId,root));root.append(button);}
+  const segments=document.createElement("div");segments.className="builder-segments";
+  for(const [kn,rom,meaning,role] of [["ನನಗೆ","Nanage","To me","person"],[selectedWord.kannada,selectedWord.roman,selectedWord.english,"object"],[sentence.ending,sentence.endingRoman,sentence.endingMeaning,"expression"]]){
+    const block=el("div","builder-segment builder-segment--"+role);const k=el("span","",kn);k.lang="kn";
+    block.append(k,el("span","romanized",rom),el("small","",meaning));segments.append(block);
+  }
+  root.append(segments);
 }
 document.querySelectorAll('input[name="preference"]').forEach(input=>input.addEventListener("change",renderBuilder));renderBuilder();
 
