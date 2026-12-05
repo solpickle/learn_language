@@ -14,6 +14,8 @@
 
 # Kannada app development setup
 
+> **Day 1 redesign — 2026-12-05:** Step 03 is available for review in [PR #33](https://github.com/solpickle/learn_language/pull/33). Its six-activity map and sticky navigation follow the shared direction documented in `shared/README.md`. The short opening conversation now uses five alternating existing recordings; the original full dialogue stays in Explore More. Quiz selections are saved by question ID and migrate prior boolean-only essential answers while preserving the legacy quiz array and `learn-kannada-day-1-v1` completion. All 69 automated tests pass. Local browser checks covered 320px, 360px, 390px, 430px, 768px and 1280px, including audio, quiz persistence, completion and navigation. Physical phone/touch and fluent-speaker reviews remain manual. No audio was regenerated.
+
 > **Shared UI — 2026-12-05:** Step 02 adds scoped design tokens and vanilla DOM helpers in `kanada/shared/`. Day 1 uses the shared lesson header, audio toolbar, phrase/conversation cards and authored sentence segments. The existing audio player, quiz behavior and progress key are retained. Run `node --test kanada/tests/*.test.mjs`; the Pages workflow explicitly publishes all four runtime shared assets. See [shared/README.md](shared/README.md). Days 2–5 and reading pages remain on their existing UI.
 
 > **V2 homepage foundation — 2026-12-05:** Step 01 redesigns Home for “Survive in Bengaluru — Learn Kannada,” keeps completion in the existing five lesson localStorage keys, and reuses Day 1’s `slowly.mp3`. The app remains static HTML/CSS/ES modules. See [ROADMAP.md](ROADMAP.md) for the implementation sequence.
