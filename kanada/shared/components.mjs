@@ -72,7 +72,7 @@ export function createAudioToolbar({container, initialRate = "0.8", onRateChange
   };
 }
 
-export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker, speakerRole, className = ""} = {}, doc = document) {
+export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker, speakerRole, className = "", showContext = true, audioPresentation = "text"} = {}, doc = document) {
   const phrase = normalizePhrase(item);
   const root = el(doc, "article", `learn-phrase-card lesson-row ${className}`.trim());
   if (speakerRole) root.dataset.speakerRole = speakerRole;
@@ -86,15 +86,36 @@ export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker
   const english = el(doc, "p", "learn-phrase-card__meaning meaning", phrase.english);
   english.dataset.english = "";
   copy.append(roman, english);
-  if (phrase.context) copy.append(el(doc, "p", "learn-phrase-card__context hint", phrase.context));
+  if (showContext && phrase.context) copy.append(el(doc, "p", "learn-phrase-card__context hint", phrase.context));
   root.append(copy);
   const path = audioPath || phrase.audio;
   const audioURL = resolveAssetURL(path, audioBaseURL || doc.baseURI);
   if (audioURL && typeof onPlay === "function") {
-    const button = el(doc, "button", "learn-phrase-card__audio", "▶ Listen");
+    const iconOnly = audioPresentation === "icon";
+    const button = el(doc, "button", `learn-phrase-card__audio${iconOnly ? " learn-phrase-card__audio--icon" : ""}`, iconOnly ? "▶" : "▶ Listen");
     button.type = "button";
     button.setAttribute("aria-label", `Play ${phrase.english || phrase.kannada}`);
-    button.addEventListener("click", () => onPlay(item, root, audioURL));
+    if (iconOnly) button.setAttribute("aria-pressed", "false");
+    let playbackRequest = 0;
+    button.addEventListener("click", async () => {
+      const request = ++playbackRequest;
+      if (iconOnly) {
+        button.textContent = "Ⅱ";
+        button.setAttribute("aria-label", `Playing ${phrase.english || phrase.kannada}`);
+        button.setAttribute("aria-pressed", "true");
+      }
+      try {
+        await onPlay(item, root, audioURL);
+      } catch {
+        // Playback failures are reported by the lesson's audio controller.
+      } finally {
+        if (iconOnly && request === playbackRequest) {
+          button.textContent = "▶";
+          button.setAttribute("aria-label", `Play ${phrase.english || phrase.kannada}`);
+          button.setAttribute("aria-pressed", "false");
+        }
+      }
+    });
     root.append(button);
   }
   const comparisons = [["bn", "বাংলা", phrase.bengali], ["hi", "हिन्दी", phrase.hindi]].filter(([, , value]) => value);
@@ -120,7 +141,10 @@ export function createConversationCard(turns, {onPlay, audioBaseURL, audioPath =
   turns.forEach(turn => root.append(createPhraseCard(turn, {
     onPlay, audioBaseURL, audioPath: audioPath(turn),
     speaker: turn.speaker,
-    speakerRole: turn.speakerRole || (/^(you|learner|me)$/i.test(turn.speaker || "") ? "learner" : "other")
+    speakerRole: turn.speakerRole || (/^(you|learner|me)$/i.test(turn.speaker || "") ? "learner" : "other"),
+    className: "learn-conversation-turn",
+    showContext: false,
+    audioPresentation: "icon"
   }, doc)));
   return root;
 }

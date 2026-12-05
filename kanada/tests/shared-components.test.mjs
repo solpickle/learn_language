@@ -71,6 +71,52 @@ test("phrase and conversation cards omit audio controls without a playback callb
   assert.equal(conversation.children[0].children.filter(node => node.tagName === "BUTTON").length, 0);
 });
 
+test("conversation presentation uses aligned chat turns, compact controls and omits repeated context", () => {
+  const doc = testDocument("https://example.test/learn_language/kanada/day-1/");
+  const turns = [
+    {kannada:"ನಮಸ್ಕಾರ", roman:"Namaskaara", english:"Hello", context:"Phrase explanation", audio:"./audio/hello.mp3", speaker:"Neighbour"},
+    {kannada:"ನಮಸ್ಕಾರ", roman:"Namaskaara", english:"Hello", context:"Another explanation", audio:"./audio/hello.mp3", speaker:"You"}
+  ];
+  const conversation = createConversationCard(turns, {audioBaseURL:doc.baseURI, onPlay:() => {}}, doc);
+  const [other, learner] = conversation.children;
+  assert.equal(other.dataset.speakerRole, "other");
+  assert.equal(learner.dataset.speakerRole, "learner");
+  assert.equal(other.className.includes("learn-conversation-turn"), true);
+  assert.equal(other.children[0].children.length, 4, "speaker, Kannada, romanization and English remain; context is omitted");
+  assert.equal(other.children.find(node => node.tagName === "BUTTON").textContent, "▶");
+
+  const standalone = createPhraseCard(turns[0], {onPlay:() => {}}, doc);
+  const phraseButton = standalone.children.find(node => node.tagName === "BUTTON");
+  assert.equal(standalone.children[0].children.length, 4, "standalone phrase keeps its context");
+  assert.equal(phraseButton.textContent, "▶ Listen");
+  const css = readFileSync(new URL("../shared/components.css", import.meta.url), "utf8");
+  assert.match(css, /width:85%;max-width:85%;min-width:0/);
+  assert.match(css, /\[data-speaker-role="other"\]\{justify-self:start\}/);
+  assert.match(css, /\[data-speaker-role="learner"\]\{justify-self:end\}/);
+  assert.match(css, /width:44px;height:44px;min-width:44px;min-height:44px/);
+  assert.match(css, /@media\(max-width:400px\).*width:92%/);
+});
+
+test("conversation play icon announces and resets its playback state", async () => {
+  const doc = testDocument("https://example.test/learn_language/kanada/day-1/");
+  let finishPlayback;
+  const conversation = createConversationCard([{kannada:"ನಮಸ್ಕಾರ", english:"Hello", speaker:"Neighbour", audio:"./audio/hello.mp3"}], {
+    onPlay:() => new Promise(resolve => { finishPlayback = resolve; })
+  }, doc);
+  const button = conversation.children[0].children.find(node => node.tagName === "BUTTON");
+  assert.equal(button.attributes["aria-label"], "Play Hello");
+  assert.equal(button.attributes["aria-pressed"], "false");
+  const pending = button.listeners.click();
+  assert.equal(button.textContent, "Ⅱ");
+  assert.equal(button.attributes["aria-label"], "Playing Hello");
+  assert.equal(button.attributes["aria-pressed"], "true");
+  finishPlayback(true);
+  await pending;
+  assert.equal(button.textContent, "▶");
+  assert.equal(button.attributes["aria-label"], "Play Hello");
+  assert.equal(button.attributes["aria-pressed"], "false");
+});
+
 test("shared components render authored text through DOM textContent and gate audio on a path", () => {
   const source = readFileSync(new URL("../shared/components.mjs", import.meta.url), "utf8");
   assert.match(source, /node\.textContent = text/);
@@ -107,11 +153,12 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(app, /audioBaseURL: import\.meta\.url/);
   assert.match(app, /createConversationCard\(conversationTurns, \{\s*audioBaseURL: import\.meta\.url/s);
   assert.match(app, /createConversationCard\(dialogue, \{audioBaseURL:import\.meta\.url/s);
-  assert.match(html, /app\.js\?v=day-1-review-fixes-20261205/);
+  assert.match(html, /app\.js\?v=day-1-chat-style-20261205/);
   assert.match(app, /content\.mjs\?v=day-1-review-fixes-20261205/);
-  assert.match(app, /shared\/components\.mjs\?v=day-1-redesign-20261205/);
-  assert.match(app, /shared\/audio-ui\.mjs\?v=day-1-redesign-20261205/);
-  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=day-1-redesign-20261205/);
+  assert.match(app, /shared\/components\.mjs\?v=chat-conversation-20261205/);
+  assert.match(app, /shared\/audio-ui\.mjs\?v=chat-conversation-20261205/);
+  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=chat-conversation-20261205/);
+  assert.match(html, /components\.css\?v=chat-conversation-20261205/);
 });
 
 test("Pages publish workflow copies every shared browser runtime module", () => {
