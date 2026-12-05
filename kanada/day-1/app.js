@@ -1,4 +1,5 @@
-import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions, essentialPhrases, essentialPatterns, replyPairs, essentialQuestions} from "./content.mjs?v=day-1-redesign-20261205";
+import {phrases, introductionPhrases, dialogue, essentialConversation, strangerPairs, story, questions, essentialPhrases, essentialPatterns, replyPairs, essentialQuestions} from "./content.mjs?v=day-1-review-fixes-20261205";
+import {restoreEssentialAnswers, essentialAnswersCount, LEGACY_INCORRECT_ANSWER} from "./quiz-state.mjs?v=day-1-review-fixes-20261205";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs";
 import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=day-1-redesign-20261205";
 import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=day-1-redesign-20261205";
@@ -11,7 +12,7 @@ const storyMode = $("story-mode");
 const storeKey = "learn-kannada-day-1-v1";
 let currentAudio = null, playToken = 0, activeRow = null, cancelCurrent = null;
 let answers = Array(questions.length).fill(null);
-let essentialAnswers = Array(essentialQuestions.length).fill(null);
+let essentialAnswers = restoreEssentialAnswers(essentialQuestions, null);
 const highlights = createTimedAnswerHighlights(questions.length, {onExpire: () => renderQuiz()});
 const essentialHighlights = createTimedAnswerHighlights(essentialQuestions.length, {onExpire: () => renderEssentialQuiz()});
 
@@ -26,7 +27,7 @@ function loadProgress() {
     const saved = JSON.parse(localStorage.getItem(storeKey) || "null");
     if (!saved) return;
     if (Array.isArray(saved.answers) && saved.answers.length === answers.length) answers = saved.answers.map(v => v === true || v === false ? v : null);
-    if (Array.isArray(saved.essentialAnswers) && saved.essentialAnswers.length === essentialAnswers.length) essentialAnswers = saved.essentialAnswers.map(v => v === true || v === false ? v : null);
+    essentialAnswers = restoreEssentialAnswers(essentialQuestions, saved.essentialAnswers);
     if (typeof saved.mission === "boolean") $("mission-done").checked = saved.mission;
     if (typeof saved.roman === "boolean") romanToggle.checked = saved.roman;
     if (typeof saved.english === "boolean") englishToggle.checked = saved.english;
@@ -114,6 +115,8 @@ function renderQuiz() {
     listen.addEventListener("click", () => play(question.audioId));
     const choices = el("div", "answer-options");
     const reveal = el("p", "quiz-reveal");
+    reveal.setAttribute("role", "status");
+    reveal.setAttribute("aria-live", "polite");
     const resolved = answers[index] !== null;
     question.choices.forEach(choice => {
       const option = el("button", highlights.classFor(index, choice, question.correct), choice);
@@ -143,30 +146,44 @@ function renderEssentialQuiz() {
     listen.setAttribute("aria-label", `Play Kannada audio for question ${index + 1}`);
     listen.addEventListener("click", () => play(question.audioId));
     const choices = el("div", "answer-options");
+    const selected = essentialAnswers[question.id];
     question.choices.forEach(choice => {
-      const option = el("button", essentialHighlights.classFor(index, choice, question.correct), choice);
+      const isSelected = selected === choice;
+      const selectionClass = isSelected ? (choice === question.correct ? "selected-correct" : "selected-incorrect") : "";
+      const temporaryClass = essentialHighlights.classFor(index, choice, question.correct);
+      const option = el("button", [temporaryClass, selectionClass].filter(Boolean).join(" "), choice);
       option.type = "button";
+      option.setAttribute("aria-pressed", String(isSelected));
       option.addEventListener("click", () => {
-        essentialAnswers[index] = choice === question.correct;
+        essentialAnswers[question.id] = choice;
         essentialHighlights.flash(index, choice);
         renderEssentialQuiz(); saveProgress();
       });
       choices.append(option);
     });
     const reveal = el("p", "quiz-reveal");
-    if (essentialAnswers[index] !== null) reveal.textContent = `${essentialAnswers[index] ? "Correct" : "Good try"} · ${question.reveal}`;
+    reveal.setAttribute("role", "status");
+    reveal.setAttribute("aria-live", "polite");
+    if (selected === LEGACY_INCORRECT_ANSWER) {
+      reveal.textContent = `Your earlier answer was incorrect, but the old format did not save which option you chose. Correct answer: ${question.correct}. ${question.explanation} ${question.reveal}`;
+    } else if (selected !== null && selected !== undefined) {
+      const correct = selected === question.correct;
+      reveal.textContent = `${correct ? "Correct" : `You chose “${selected}”. Correct answer: ${question.correct}.`} ${question.explanation} ${question.reveal}`;
+    }
     section.append(heading, listen, choices, reveal);
     container.append(section);
   });
-  const count = essentialAnswers.filter(answer => answer !== null).length;
+  const count = essentialAnswersCount(essentialQuestions, essentialAnswers);
   const done = count === essentialQuestions.length;
-  $("essential-quiz-score").textContent = done ? `${essentialAnswers.filter(Boolean).length} of ${essentialQuestions.length} correct. Replay any clip to practice.` : `${count} of ${essentialQuestions.length} answered`;
+  const correctCount = essentialQuestions.filter(question => essentialAnswers[question.id] === question.correct).length;
+  $("essential-quiz-score").textContent = done ? `${correctCount} of ${essentialQuestions.length} correct. Change any answer to practise again.` : `${count} of ${essentialQuestions.length} answered · ${correctCount} correct`;
   $("complete").disabled = !done;
+  $("reset-essential-quiz").textContent = done ? "Practice again" : "Reset answers";
 }
 
 loadProgress();
 $("lesson-header").replaceChildren(createLessonHeader({href:"../", linkLabel:"Home", category:"Day 01 · Daily lesson", title:"Your first conversation", objective:"Meet someone and start speaking Kannada.", difficulty:"Beginner", duration:"10–15 min"}));
-const conversationTurns = [dialogue[0], dialogue[1], dialogue[2], dialogue[3], dialogue[4], dialogue[5], dialogue[6], dialogue[7]].map(turn => ({...turn, speaker:turn.speaker === "You" ? "You" : "Neighbour", speakerRole:turn.speaker === "You" ? "learner" : "other"}));
+const conversationTurns = essentialConversation.map(turn => ({...turn, speakerRole:turn.speaker === "You" ? "learner" : "other"}));
 $("conversation-list").append(createConversationCard(conversationTurns, {
   audioBaseURL: import.meta.url,
   audioPath: turn => `./audio/${turn.audioId || turn.id}.mp3`,
@@ -185,9 +202,10 @@ essentialPatterns.forEach(pattern => {
 });
 function lookup(id) { return essentialPhrases.find(item => item.id === id) || introductionPhrases.find(item => item.id === id) || phrases.find(item => item.id === id) || (id === "question" ? {id, audioId:id, kannada:"ನಿಮಗೆ ಕನ್ನಡ ಗೊತ್ತಾ?", roman:"Nimage Kannada gotta?", english:"Do you know Kannada?"} : null); }
 replyPairs.forEach(pair => {
-  const items = [lookup(pair.questionId), lookup(pair.replyId)].filter(Boolean);
+  const items = [lookup(pair.questionId), lookup(pair.replyId), ...(pair.alternativeReplyId ? [lookup(pair.alternativeReplyId)] : [])].filter(Boolean);
   const card = el("article", "reply-card");
-  card.append(createConversationCard(items.map((item, index) => ({...item, speaker:index ? "Reply" : "Question", speakerRole:index ? "learner" : "other"})), {
+  const turns = items.map((item, index) => ({...item, speaker:index === 0 ? "Question" : index === 1 ? "Reply" : "Another possible reply", speakerRole:index ? "learner" : "other"}));
+  card.append(createConversationCard(turns, {
     audioBaseURL: import.meta.url,
     audioPath: item => `./audio/${item.audioId || item.id}.mp3`,
     onPlay: item => play(item.audioId || item.id)
@@ -248,12 +266,17 @@ englishToggle.addEventListener("change", () => { applyVisibility(); saveProgress
 rate.addEventListener("change", saveProgress);
 storyMode.addEventListener("change", applyStoryMode);
 $("mission-done").addEventListener("change", saveProgress);
+$("reset-essential-quiz").addEventListener("click", () => {
+  essentialHighlights.reset();
+  essentialAnswers = restoreEssentialAnswers(essentialQuestions, null);
+  renderEssentialQuiz(); saveProgress();
+});
 $("reveal-story").addEventListener("click", () => { storyMode.value = "both"; applyStoryMode(); });
 $("stop-story").addEventListener("click", () => stopAudio());
 $("play-conversation").addEventListener("click", async () => { for (const [index, turn] of conversationTurns.entries()) { const ok = await play(turn.audioId || turn.id, $("conversation-list").querySelectorAll(".learn-phrase-card")[index]); if (!ok) break; } });
 $("play-story").addEventListener("click", async () => { stopAudio("Starting the story…"); for (const [index, item] of story.entries()) { const ok = await play(item.id, $("story-list").children[index]); if (!ok) break; } });
 $("complete").addEventListener("click", () => {
-  if (essentialAnswers.some(answer => answer === null)) return;
+  if (essentialAnswersCount(essentialQuestions, essentialAnswers) !== essentialQuestions.length) return;
   $("complete").dataset.done = "true";
   $("completion").textContent = "Day 1 finished! Come back and replay the conversation tomorrow.";
   saveProgress();

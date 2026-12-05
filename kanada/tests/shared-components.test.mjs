@@ -94,7 +94,7 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(app, /learn-kannada-day-1-v1/);
   assert.match(app, /\.\.\.previous, answers, essentialAnswers, mission:.*completed:.*roman:.*english:.*rate:/);
   assert.match(app, /createTimedAnswerHighlights/);
-  assert.match(app, /createConversationCard\(dialogue/);
+  assert.match(app, /createConversationCard\(conversationTurns/);
   assert.match(html, /id="phrases"/);
   assert.match(html, /id="pattern"/);
   assert.match(html, /id="dialogue"/);
@@ -107,7 +107,8 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(app, /audioBaseURL: import\.meta\.url/);
   assert.match(app, /createConversationCard\(conversationTurns, \{\s*audioBaseURL: import\.meta\.url/s);
   assert.match(app, /createConversationCard\(dialogue, \{audioBaseURL:import\.meta\.url/s);
-  assert.match(html, /app\.js\?v=day-1-visual-guidance-20261205/);
+  assert.match(html, /app\.js\?v=day-1-review-fixes-20261205/);
+  assert.match(app, /content\.mjs\?v=day-1-review-fixes-20261205/);
   assert.match(app, /shared\/components\.mjs\?v=day-1-redesign-20261205/);
   assert.match(app, /shared\/audio-ui\.mjs\?v=day-1-redesign-20261205/);
   assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=day-1-redesign-20261205/);
@@ -118,4 +119,5 @@ test("Pages publish workflow copies every shared browser runtime module", () => 
   assert.match(workflow, /mkdir -p .*_site\/kanada\/shared/);
   assert.match(workflow, /cp kanada\/shared\/tokens\.css kanada\/shared\/components\.css kanada\/shared\/components\.mjs kanada\/shared\/audio-ui\.mjs _site\/kanada\/shared\//);
   for (const path of ["tokens.css", "components.css", "components.mjs", "audio-ui.mjs"]) assert.ok(workflow.includes(`kanada/shared/${path}`), path);
+  assert.match(workflow, /kanada\/day-1\/quiz-state\.mjs _site\/kanada\/day-1\//);
 });
