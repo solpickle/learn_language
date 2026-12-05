@@ -4,7 +4,7 @@ Step 01 is complete when its implementation and acceptance checks pass. All othe
 
 ## Phase A — Application redesign
 
-- [ ] Step 01: Homepage redesign and V2 foundation (implementation done; responsive browser review remains).
+- [x] Step 01: Homepage redesign and V2 foundation (implemented, automated tests pass, and Pages workflow includes homepage modules; manual responsive checks at 360px, 390px, 430px and desktop remain).
 - [ ] Step 02: Shared UI components.
 - [ ] Step 03: Day 1 update.
 - [ ] Step 04: Day 2 update.
