@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync, statSync} from "node:fs";
 import {phrases, scenarios, questions} from "../day-5/content.mjs";
 import {phrases as generated} from "../day-5/phrases.mjs";
+import {lessons} from "../home-data.mjs";
 
 const root = new URL("../day-5/", import.meta.url);
 
@@ -52,7 +53,8 @@ test("Day 5 links its new sight words, Home, citations, and audio in GitHub Page
   assert.match(page, /Everyday conversations/);
   assert.match(page, /href="\.\.\/read\/#day-5">Read Kannada · Day 5 words/);
   assert.match(page, /incometax\.gov\.in/);
-  assert.match(home, /href="\.\/day-5\/">Start Day 5/);
+  assert.match(home, /href="\.\/day-5\/#scenarios">/);
+  assert.equal(lessons.find(item => item.day === 5).href, "./day-5/");
   assert.match(workflow, /kanada\/day-5\/index\.html kanada\/day-5\/styles\.css kanada\/day-5\/app\.js kanada\/day-5\/content\.mjs kanada\/day-5\/phrases\.mjs/);
   assert.match(workflow, /cp kanada\/day-5\/audio\/\*\.mp3 kanada\/day-5\/audio\/manifest\.json/);
   assert.match(app, /learn-kannada-day-5-v2/);

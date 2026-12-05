@@ -16,7 +16,8 @@ const pages = [
 test("every Kannada page has a header link named Home to the app home", () => {
   for (const [name, path, href] of pages) {
     const page = readFileSync(new URL(path, import.meta.url), "utf8");
-    assert.ok(page.includes(`<header><a href="${href}" aria-label="Home">Home</a>`), `${name} page`);
+    if (name === "Home") assert.match(page, /<header[^>]*>[\s\S]*?<a href="\.\/" aria-label="Home">LEARN KANNADA<\/a>/, `${name} page`);
+    else assert.ok(page.includes(`<header><a href="${href}" aria-label="Home">Home</a>`), `${name} page`);
     assert.doesNotMatch(page, /Audio lab/i, `${name} page`);
     if (name !== "Home") {
       const tabRow = page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";

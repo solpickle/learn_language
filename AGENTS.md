@@ -4,7 +4,12 @@ This repository hosts the Kannada learning MVP at `kanada/` on GitHub Pages. The
 
 ## Product scope
 
-- Build only Days 1–7 of the spoken Kannada course. Do not add architecture or features whose only purpose is a future 30-day course.
+- Build the approved incremental V2 roadmap for “Survive in Bengaluru — Learn Kannada,” beginning with the conversation-first homepage and expanding in focused steps. Do not jump ahead to unapproved roadmap steps.
+- Teach practical Bengaluru situations top-down: real-world situations → conversations → reusable sentence patterns → vocabulary/grammar → reading/script → real-world application. Listening and speaking come first; reading is complementary.
+- Design mobile-first while keeping desktop usable. Preserve the static HTML, CSS, vanilla ES modules, GitHub Pages, localStorage, and saved-audio architecture. Avoid frameworks and unnecessary dependencies.
+- Reuse existing lesson content, recordings, audio utilities, URLs, and stored progress where possible. Never reset progress or regenerate audio without need.
+- Check Kannada script, romanization, meaning, and pronunciation carefully; mark fluent-speaker review as pending until a fluent speaker has reviewed it. New teaching material requires fluent-speaker review before it is called polished.
+- Preserve existing lesson URLs and progress schemas during redesigns and V2 additions.
 - The user is a beginner who cannot yet read Kannada. Show Kannada script, a consistent romanized reading aid, a plain English meaning, and saved audio for new spoken content. Never make a task depend on reading Kannada script alone.
 - Teach reusable phrases by explaining parts and showing one or two substitutions. Use beginner-friendly descriptions; verify grammar and spelling before teaching formal labels.
 - Keep a separate, small `Read Kannada` path for sight words and letter forms introduced in the lessons. Do not turn each day into a full alphabet course.
