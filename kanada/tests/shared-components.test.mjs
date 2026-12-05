@@ -92,7 +92,7 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   const html = readFileSync(new URL("../day-1/index.html", import.meta.url), "utf8");
   const content = readFileSync(new URL("../day-1/content.mjs", import.meta.url), "utf8");
   assert.match(app, /learn-kannada-day-1-v1/);
-  assert.match(app, /answers, completed:.*roman:.*english:.*rate:/);
+  assert.match(app, /\.\.\.previous, answers, essentialAnswers, mission:.*completed:.*roman:.*english:.*rate:/);
   assert.match(app, /createTimedAnswerHighlights/);
   assert.match(app, /createConversationCard\(dialogue/);
   assert.match(html, /id="phrases"/);
@@ -105,11 +105,12 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(html, /id="sources"/);
   assert.match(content, /audioItems/);
   assert.match(app, /audioBaseURL: import\.meta\.url/);
-  assert.match(app, /createConversationCard\(dialogue, \{\s*audioBaseURL: import\.meta\.url/s);
-  assert.match(html, /app\.js\?v=step-02-audio-hardening-20261205/);
-  assert.match(app, /shared\/components\.mjs\?v=step-02-audio-hardening-20261205/);
-  assert.match(app, /shared\/audio-ui\.mjs\?v=step-02-audio-hardening-20261205/);
-  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=step-02-audio-hardening-20261205/);
+  assert.match(app, /createConversationCard\(conversationTurns, \{\s*audioBaseURL: import\.meta\.url/s);
+  assert.match(app, /createConversationCard\(dialogue, \{audioBaseURL:import\.meta\.url/s);
+  assert.match(html, /app\.js\?v=day-1-redesign-20261205/);
+  assert.match(app, /shared\/components\.mjs\?v=day-1-redesign-20261205/);
+  assert.match(app, /shared\/audio-ui\.mjs\?v=day-1-redesign-20261205/);
+  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=day-1-redesign-20261205/);
 });
 
 test("Pages publish workflow copies every shared browser runtime module", () => {

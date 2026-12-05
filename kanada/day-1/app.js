@@ -1,7 +1,7 @@
-import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions} from "./content.mjs?v=day-1-bus-stop-20261126";
+import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions, essentialPhrases, essentialPatterns, replyPairs, essentialQuestions} from "./content.mjs?v=day-1-redesign-20261205";
 import {createTimedAnswerHighlights} from "../quiz-feedback.mjs";
-import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=step-02-audio-hardening-20261205";
-import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=step-02-audio-hardening-20261205";
+import {createLessonHeader, createPhraseCard, createConversationCard, createSentencePattern} from "../shared/components.mjs?v=day-1-redesign-20261205";
+import {mountAudioToolbar} from "../shared/audio-ui.mjs?v=day-1-redesign-20261205";
 
 const $ = id => document.getElementById(id);
 const audioToolbar = mountAudioToolbar({container: $("audio-toolbar"), onRateChange: saveProgress, onStop: () => stopAudio()});
@@ -11,17 +11,23 @@ const storyMode = $("story-mode");
 const storeKey = "learn-kannada-day-1-v1";
 let currentAudio = null, playToken = 0, activeRow = null, cancelCurrent = null;
 let answers = Array(questions.length).fill(null);
+let essentialAnswers = Array(essentialQuestions.length).fill(null);
 const highlights = createTimedAnswerHighlights(questions.length, {onExpire: () => renderQuiz()});
+const essentialHighlights = createTimedAnswerHighlights(essentialQuestions.length, {onExpire: () => renderEssentialQuiz()});
 
 function saveProgress() {
-  try { localStorage.setItem(storeKey, JSON.stringify({answers, completed: $("complete").dataset.done === "true", roman:romanToggle.checked, english:englishToggle.checked, rate:rate.value})); }
-  catch { $("completion").textContent = "Progress could not be saved in this browser."; }
+  try {
+    const previous = JSON.parse(localStorage.getItem(storeKey) || "null") || {};
+    localStorage.setItem(storeKey, JSON.stringify({...previous, answers, essentialAnswers, mission: $("mission-done").checked, completed: $("complete").dataset.done === "true", roman:romanToggle.checked, english:englishToggle.checked, rate:rate.value}));
+  } catch { $("completion").textContent = "Progress could not be saved in this browser."; }
 }
 function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey) || "null");
     if (!saved) return;
     if (Array.isArray(saved.answers) && saved.answers.length === answers.length) answers = saved.answers.map(v => v === true || v === false ? v : null);
+    if (Array.isArray(saved.essentialAnswers) && saved.essentialAnswers.length === essentialAnswers.length) essentialAnswers = saved.essentialAnswers.map(v => v === true || v === false ? v : null);
+    if (typeof saved.mission === "boolean") $("mission-done").checked = saved.mission;
     if (typeof saved.roman === "boolean") romanToggle.checked = saved.roman;
     if (typeof saved.english === "boolean") englishToggle.checked = saved.english;
     if (["0.6","0.8","1"].includes(saved.rate)) rate.value = saved.rate;
@@ -70,7 +76,7 @@ function play(id, row) {
     audio.play().catch(() => finish(false));
   });
 }
-function row(item, label, showSpeaker = false) {
+function row(item, showSpeaker = false) {
   return createPhraseCard(item, {
     audioBaseURL: import.meta.url,
     audioPath: `./audio/${item.audioId || item.id}.mp3`,
@@ -84,6 +90,7 @@ function applyVisibility() {
   applyStoryMode();
 }
 function applyStoryMode() {
+  if (!storyMode) return;
   const mode = storyMode.value;
   for (const node of $("story-list").children) {
     node.querySelector("h3").hidden = mode === "audio";
@@ -92,12 +99,17 @@ function applyStoryMode() {
   }
   $("reveal-story").hidden = mode !== "audio";
 }
+function revealItem(question) {
+  if (question.reveal) return question.reveal;
+  const item = [...phrases, ...introductionPhrases].find(phrase => phrase.id === question.audioId);
+  return item ? `${item.kannada} · ${item.roman} · ${question.correct}` : question.correct;
+}
 function renderQuiz() {
   const container = $("quiz-list");
   container.replaceChildren();
   questions.forEach((question, index) => {
     const section = el("div", "quiz-item");
-    const listen = el("button", "", `▶ Play clip ${index + 1}`);
+    const listen = el("button", "secondary quiz-play", `▶ Play clip ${index + 1}`);
     listen.type = "button";
     listen.addEventListener("click", () => play(question.audioId));
     const choices = el("div", "answer-options");
@@ -113,32 +125,76 @@ function renderQuiz() {
       });
       choices.append(option);
     });
-    if (resolved) {
-      const item = [...phrases, ...introductionPhrases].find(phrase => phrase.id === question.audioId);
-      reveal.textContent = `${answers[index] ? "Correct" : "Good try"} · ${item.kannada} · ${item.roman} · ${question.correct}`;
-    }
+    if (resolved) reveal.textContent = `${answers[index] ? "Correct" : "Good try"} · ${revealItem(question)}`;
     section.append(listen, choices, reveal);
     container.append(section);
   });
   const done = answers.every(answer => answer !== null);
-  $("complete").disabled = !done;
   $("quiz-score").textContent = done ? `${answers.filter(Boolean).length} of ${answers.length} correct. Replay any clip to practice.` : `${answers.filter(answer => answer !== null).length} of ${answers.length} answered`;
+}
+function renderEssentialQuiz() {
+  const container = $("essential-quiz-list");
+  container.replaceChildren();
+  essentialQuestions.forEach((question, index) => {
+    const section = el("div", "essential-question");
+    const heading = el("h3", "question-prompt", `${index + 1}. ${question.prompt}`);
+    const listen = el("button", "secondary quiz-play", `▶ Listen to clip ${index + 1}`);
+    listen.type = "button";
+    listen.setAttribute("aria-label", `Play Kannada audio for question ${index + 1}`);
+    listen.addEventListener("click", () => play(question.audioId));
+    const choices = el("div", "answer-options");
+    question.choices.forEach(choice => {
+      const option = el("button", essentialHighlights.classFor(index, choice, question.correct), choice);
+      option.type = "button";
+      option.addEventListener("click", () => {
+        essentialAnswers[index] = choice === question.correct;
+        essentialHighlights.flash(index, choice);
+        renderEssentialQuiz(); saveProgress();
+      });
+      choices.append(option);
+    });
+    const reveal = el("p", "quiz-reveal");
+    if (essentialAnswers[index] !== null) reveal.textContent = `${essentialAnswers[index] ? "Correct" : "Good try"} · ${question.reveal}`;
+    section.append(heading, listen, choices, reveal);
+    container.append(section);
+  });
+  const count = essentialAnswers.filter(answer => answer !== null).length;
+  const done = count === essentialQuestions.length;
+  $("essential-quiz-score").textContent = done ? `${essentialAnswers.filter(Boolean).length} of ${essentialQuestions.length} correct. Replay any clip to practice.` : `${count} of ${essentialQuestions.length} answered`;
+  $("complete").disabled = !done;
 }
 
 loadProgress();
-$("lesson-header").replaceChildren(createLessonHeader({href: "../", category: "Daily lesson · Day 1", title: "Your first conversation", objective: "Meet someone at a bus stop. Say hello, introduce yourself, and find out where they live, work, or study.", difficulty: "Beginner", duration: "10 minutes"}));
-$("pattern-segments").replaceChildren(createSentencePattern([
-  {kannada:"ನನಗೆ",roman:"nanage",meaning:"to me",role:"subject",href:"../read/#word-nanage"},
-  {kannada:"ಸ್ವಲ್ಪ",roman:"swalpa",meaning:"a little",role:"object",href:"../read/#word-swalpa"},
-  {kannada:"ಕನ್ನಡ",roman:"Kannada",meaning:"Kannada",role:"object",href:"../read/#word-kannada"},
-  {kannada:"ಗೊತ್ತು",roman:"gottu",meaning:"known / familiar",role:"verb",href:"../read/#word-gottu"}
-]));
-phrases.forEach(item => $("phrase-list").append(row(item, "Listen")));
-$("dialogue-list").append(createConversationCard(dialogue, {
+$("lesson-header").replaceChildren(createLessonHeader({href:"../", linkLabel:"Home", category:"Day 01 · Daily lesson", title:"Your first conversation", objective:"Meet someone and start speaking Kannada.", difficulty:"Beginner", duration:"10–15 min"}));
+const conversationTurns = [dialogue[0], dialogue[1], dialogue[2], dialogue[3], dialogue[4], dialogue[5], dialogue[6], dialogue[7]].map(turn => ({...turn, speaker:turn.speaker === "You" ? "You" : "Neighbour", speakerRole:turn.speaker === "You" ? "learner" : "other"}));
+$("conversation-list").append(createConversationCard(conversationTurns, {
   audioBaseURL: import.meta.url,
   audioPath: turn => `./audio/${turn.audioId || turn.id}.mp3`,
   onPlay: (turn, card) => play(turn.audioId || turn.id, card)
 }));
+essentialPhrases.forEach(item => $("phrase-list").append(row(item)));
+essentialPatterns.forEach(pattern => {
+  const card = el("article", "pattern-card");
+  card.append(el("h3", "pattern-title", pattern.title));
+  card.append(createSentencePattern(pattern.segments, {explanation:`${pattern.example} · ${pattern.roman} · ${pattern.meaning}`}));
+  const bridge = el("details", "language-bridge");
+  const summary = el("summary", "", "Compare with languages you know");
+  bridge.append(summary, el("p", "", `বাংলা: ${pattern.bengali}`), el("p", "", `हिन्दी: ${pattern.hindi}`));
+  card.append(bridge);
+  $("pattern-list").append(card);
+});
+function lookup(id) { return essentialPhrases.find(item => item.id === id) || introductionPhrases.find(item => item.id === id) || phrases.find(item => item.id === id) || (id === "question" ? {id, audioId:id, kannada:"ನಿಮಗೆ ಕನ್ನಡ ಗೊತ್ತಾ?", roman:"Nimage Kannada gotta?", english:"Do you know Kannada?"} : null); }
+replyPairs.forEach(pair => {
+  const items = [lookup(pair.questionId), lookup(pair.replyId)].filter(Boolean);
+  const card = el("article", "reply-card");
+  card.append(createConversationCard(items.map((item, index) => ({...item, speaker:index ? "Reply" : "Question", speakerRole:index ? "learner" : "other"})), {
+    audioBaseURL: import.meta.url,
+    audioPath: item => `./audio/${item.audioId || item.id}.mp3`,
+    onPlay: item => play(item.audioId || item.id)
+  }), el("p", "reply-note", pair.note));
+  $("reply-list").append(card);
+});
+$("extended-dialogue-list").append(createConversationCard(dialogue, {audioBaseURL:import.meta.url, audioPath:turn => `./audio/${turn.audioId || turn.id}.mp3`, onPlay:(turn, card) => play(turn.audioId || turn.id, card)}));
 const defaultPairings = [
   {title:"Boy and girl · 15", people:"Two school students", context:"Both are waiting for the bus to school.", phraseIds:["study-school", "going-school"]},
   {title:"Boy and boy · 20", people:"Two college students", context:"They meet on the way to class.", phraseIds:["study-college", "going-college"]},
@@ -149,35 +205,37 @@ const defaultPairings = [
 const availablePairs = strangerPairs?.length ? strangerPairs : defaultPairings;
 availablePairs.forEach(pair => {
   const card = el("details", "pair-card");
-  card.append(el("summary", "", pair.title), el("p", "pair-people", pair.people), el("p", "pair-context", pair.context));
+  card.append(el("summary", "", pair.title), el("p", "pair-people", pair.people), el("p", "", pair.context));
   const examples = el("div", "pair-examples");
-  for (const id of pair.phraseIds) {
-    const item = introductionPhrases.find(phrase => phrase.id === id);
-    if (item) examples.append(row(item, "Listen"));
-  }
-  card.append(examples);
-  $("pair-list").append(card);
+  pair.phraseIds.forEach(id => { const item = introductionPhrases.find(phrase => phrase.id === id); if (item) examples.append(row(item)); });
+  card.append(examples); $("pair-list").append(card);
 });
-story.forEach((item, i) => $("story-list").append(row(item, `Line ${i + 1}`)));
-renderQuiz(); applyVisibility();
+story.forEach((item, i) => $("story-list").append(row(item)));
+renderEssentialQuiz(); renderQuiz(); applyVisibility();
+
+function openAnchorDetails() {
+  if (!location.hash) return;
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    target.closest("details")?.setAttribute("open", "");
+    requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+  }
+}
+openAnchorDetails();
+window.addEventListener("hashchange", openAnchorDetails);
 romanToggle.addEventListener("change", () => { applyVisibility(); saveProgress(); });
 englishToggle.addEventListener("change", () => { applyVisibility(); saveProgress(); });
 rate.addEventListener("change", saveProgress);
 storyMode.addEventListener("change", applyStoryMode);
+$("mission-done").addEventListener("change", saveProgress);
 $("reveal-story").addEventListener("click", () => { storyMode.value = "both"; applyStoryMode(); });
-$("stop").addEventListener("click", () => stopAudio());
 $("stop-story").addEventListener("click", () => stopAudio());
-$("play-story").addEventListener("click", async () => {
-  stopAudio("Starting the story…");
-  for (const [index, item] of story.entries()) {
-    const ok = await play(item.id, $("story-list").children[index]);
-    if (!ok) break;
-  }
-});
+$("play-conversation").addEventListener("click", async () => { for (const [index, turn] of conversationTurns.entries()) { const ok = await play(turn.audioId || turn.id, $("conversation-list").querySelectorAll(".learn-phrase-card")[index]); if (!ok) break; } });
+$("play-story").addEventListener("click", async () => { stopAudio("Starting the story…"); for (const [index, item] of story.entries()) { const ok = await play(item.id, $("story-list").children[index]); if (!ok) break; } });
 $("complete").addEventListener("click", () => {
-  if (answers.some(answer => answer === null)) return;
+  if (essentialAnswers.some(answer => answer === null)) return;
   $("complete").dataset.done = "true";
   $("completion").textContent = "Day 1 finished! Come back and replay the conversation tomorrow.";
   saveProgress();
 });
-window.addEventListener("pagehide", () => stopAudio("Audio stopped."), {once: true});
+window.addEventListener("pagehide", () => stopAudio("Audio stopped."), {once:true});

@@ -3,45 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Day 1 · First conversation · Learn Kannada</title>
-  <meta name="description" content="A compact first Kannada lesson with saved audio, a story and listening practice.">
+  <title>Day 1 · Your first Kannada conversation · Learn Kannada</title>
+  <meta name="description" content="Meet someone, introduce yourself, and keep a first Kannada conversation going.">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="../shared/tokens.css">
-  <link rel="stylesheet" href="../shared/components.css">
-  <script type="module" src="./app.js?v=step-02-audio-hardening-20261205"></script>
+  <link rel="stylesheet" href="../shared/tokens.css?v=day-1-redesign-20261205">
+  <link rel="stylesheet" href="../shared/components.css?v=day-1-redesign-20261205">
+  <link rel="stylesheet" href="./styles.css?v=day-1-redesign-20261205">
+  <script type="module" src="./app.js?v=day-1-redesign-20261205"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to lesson</a>
   <header><a href="../" aria-label="Home">Home</a><span>LEARN KANNADA · DAY 1</span></header>
   <main id="main">
     <div id="lesson-header"></div>
-    <nav class="day-nav" aria-label="Lesson sections"><a href="../" aria-label="Home">Home</a><a href="#phrases">Phrases</a><a href="#pattern">Pattern</a><a href="#dialogue">Bus-stop chat</a><a href="#pairings">Try different pairs</a><a href="#story">Story</a><a href="#quiz">Listen</a><a href="#mission">Mission</a><a href="#sources">Sources</a><a href="../read/">Read Kannada ↗</a><a href="../day-2/">Day 2 →</a></nav>
+    <nav class="day-nav" aria-label="Lesson sections"><a href="../" aria-label="Home">Home</a><a href="#dialogue">Conversation</a><a href="#phrases">Phrases</a><a href="#pattern">Patterns</a><a href="#replies">Replies</a><a href="#quiz">Practice</a><a href="#mission">Mission</a><a href="#pairings">More pairs</a><a href="#story">Story</a><a href="#sources">Sources</a><a href="../read/">Read Kannada ↗</a><a href="../day-2/">Day 2 →</a></nav>
     <section class="lesson-tools" aria-label="Listening options">
       <div id="audio-toolbar" aria-label="Audio controls"></div>
       <label class="check"><input type="checkbox" id="show-roman" checked> Show pronunciation</label>
       <label class="check"><input type="checkbox" id="show-english" checked> Show English</label>
     </section>
-    <section id="phrases"><div class="section-heading"><h2>Six useful phrases</h2><span>Listen · repeat</span></div><div id="phrase-list"></div></section>
-    <section id="pattern" class="compact-panel"><div class="section-heading"><h2>Build the thought</h2><a class="read-link" href="../read/">Learn to read these words →</a></div>
-      <div id="pattern-segments"></div>
-      <p>“ನನಗೆ ಸ್ವಲ್ಪ ಕನ್ನಡ ಗೊತ್ತು” (<span data-roman>Nanage swalpa Kannada gottu</span>) means “I know a little Kannada.” Switch <a href="../read/#word-gottu" lang="kn">ಗೊತ್ತು</a> (<span data-roman>gottu</span>) to <a href="../read/#word-gottilla" lang="kn">ಗೊತ್ತಿಲ್ಲ</a> (<span data-roman>gottilla</span>) to say “I don’t know.” Leave out <a href="../read/#word-swalpa" lang="kn">ಸ್ವಲ್ಪ</a> (<span data-roman>swalpa</span>) when you mean Kannada in general.</p>
-      <p class="hint">Try it: <span lang="kn">ನನಗೆ ಕನ್ನಡ ಗೊತ್ತಿಲ್ಲ</span> <span data-roman>· Nanage Kannada gottilla.</span></p>
-    </section>
-    <section id="dialogue"><div class="section-heading"><h2>At the bus stop</h2><span>Tap each line</span></div><p class="lead-small">Maya is 35 and works in an office. Arjun is 36 and works at a shop. They are strangers waiting for a bus.</p><div id="dialogue-list"></div></section>
-    <section id="pairings" class="compact-panel"><div class="section-heading"><h2>Try the same chat with different people</h2><span>Swap study, work, and destination</span></div><p>Use the polite <strong>ನೀವು (nīvu, you)</strong> with a stranger. The same questions work for boys, girls, and adults. Play a different answer and imagine that pair meeting at a bus stop.</p><div id="pair-list" class="pair-grid"></div></section>
-    <section id="story"><div class="section-heading"><h2>Mini story: I am learning</h2><span>Five short lines</span></div><div class="story-tools"><button id="play-story">▶ Play all</button><button id="stop-story" class="secondary">■ Stop</button><label>Story view <select id="story-mode"><option value="both">Kannada + translation</option><option value="kannada">Kannada focus</option><option value="audio">Audio first</option></select></label></div><div id="story-list"></div><button id="reveal-story" class="secondary" hidden>Reveal story text</button></section>
-    <section id="quiz" class="compact-panel"><h2>Listen and choose</h2><p>Play each clip before choosing its meaning. Your answer reveals the Kannada text.</p><div id="quiz-list"></div><p id="quiz-score" aria-live="polite"></p></section>
-    <section id="mission" class="compact-panel"><div class="section-heading"><h2>Today’s mission</h2><a class="read-link" href="../read/#day-1">Read Kannada · Day 1 →</a></div><p>Practise a short bus-stop introduction. Ask a friend to choose one of the people above.</p>
-      <ol class="mission-steps">
-        <li>Say hello and ask their name.</li>
-        <li>Ask where they live and whether they study or work.</li>
-        <li>Ask where they are going; finish with “Nice to meet you.”</li>
-      </ol><p>Repeat with a different pair, such as two girls, two boys, or an older person and a student. Hide the pronunciation and English for one last try.</p><button id="complete" disabled>Finish Day 1</button><p id="completion" role="status" aria-live="polite"></p></section>
-    <section id="sources" class="compact-panel"><h2>Sources and notes</h2><ul class="source-list">
-      <li><a href="https://hakka-pa.org/wp-content/kannada-kali/KANNADA_ABHIVRUDDHI_PRADHIKARA.pdf">Kannada Abhivrudhi Pradhikara, <em>Kannada: A Self-Instructional Course</em></a>, Lesson 1, pp. 1–6: greetings, names, occupations, and polite forms; Lesson 9, pp. 71–78: saying where someone lives or is.</li>
-      <li><a href="https://kannadaclass.com/blog/kannada-for-tourists-must-know-phrases-before-visiting-karnataka/">Kannada Class, “Kannada for Tourists”</a>: everyday introductory and “nice to meet you” phrase examples.</li>
-    </ul><p class="hint">The people and bus-stop situations are practice examples. Wording, romanization, and generated speech still need fluent-speaker review.</p></section>
+
+    <section id="dialogue" class="lesson-section"><div class="section-kicker">01 · REAL-LIFE SITUATION</div><div class="section-heading"><h2>Meet a neighbour</h2><span>A short first conversation</span></div><p class="lead-small">A neighbour greets you near your apartment. Listen to a simple introduction and greeting.</p><div id="conversation-list"></div><button id="play-conversation" class="wide-action">▶ Listen to the conversation</button></section>
+    <section id="phrases" class="lesson-section"><div class="section-kicker">02 · ESSENTIAL PHRASES</div><div class="section-heading"><h2>Keep the conversation going</h2><span>Listen · repeat · use</span></div><div id="phrase-list" class="essential-phrase-grid"></div></section>
+    <section id="pattern" class="lesson-section"><div class="section-kicker">03 · REUSABLE PATTERNS</div><div class="section-heading"><h2>Build your own sentence</h2><a class="read-link" href="../read/">Explore these words →</a></div><div id="pattern-list" class="pattern-grid"></div></section>
+    <section id="replies" class="lesson-section"><div class="section-kicker">04 · COMMON REPLIES</div><div class="section-heading"><h2>Question and reply</h2><span>Hear both sides</span></div><div id="reply-list" class="reply-grid"></div></section>
+    <section id="quiz" class="lesson-section practice-panel"><div class="section-kicker">05 · LISTENING PRACTICE</div><div class="section-heading"><h2>Listen and choose</h2><span>6 quick questions</span></div><p class="lead-small">Play the clip and choose the meaning. For the listening question, the spoken phrase stays hidden until you answer.</p><div id="essential-quiz-list"></div><p id="essential-quiz-score" aria-live="polite"></p><details class="extra-quiz"><summary>More listening practice · 8 questions</summary><p class="lead-small">Your earlier quiz remains here with its saved answers.</p><div id="quiz-list"></div><p id="quiz-score" aria-live="polite"></p></details></section>
+    <section id="mission" class="lesson-section mission-panel"><div class="section-kicker">06 · YOUR MISSION</div><div class="section-heading"><h2>Try it today</h2><a class="read-link" href="../read/#day-1">Read Kannada · Day 1 →</a></div><p>Say hello to someone and learn their name. Try one phrase that helps when you are learning.</p><label class="mission-check"><input id="mission-done" type="checkbox"> I practised or tried the conversation</label><p class="hint">This reflection is optional. Your lesson completion is recorded separately when you finish the listening practice.</p><button id="complete" disabled>Finish Day 1</button><p id="completion" role="status" aria-live="polite"></p></section>
+
+    <details id="explore-more" class="explore-more"><summary>Explore more <span>Extra introductions, story, and vocabulary</span></summary>
+      <section id="pairings" class="lesson-section"><div class="section-kicker">MORE · CHANGE THE SCENARIO</div><div class="section-heading"><h2>Try the same chat with different people</h2></div><p class="lead-small">Reuse questions about names, work, study, and destinations. Use polite ನೀವು (nīvu, you) with a new person.</p><div id="pair-list" class="pair-grid"></div></section>
+      <section id="extended-dialogue" class="lesson-section"><div class="section-kicker">MORE · EXTENDED CHAT</div><div class="section-heading"><h2>At the bus stop</h2><span>Full original dialogue</span></div><p class="lead-small">Maya and Arjun are strangers waiting for a bus. The complete original exchange stays here for extra practice.</p><div id="extended-dialogue-list"></div></section>
+      <section id="story" class="lesson-section"><div class="section-kicker">MORE · MINI STORY</div><div class="section-heading"><h2>I am learning</h2><span>Five short lines</span></div><div class="story-tools"><button id="play-story">▶ Play all</button><button id="stop-story" class="secondary">■ Stop</button><label>Story view <select id="story-mode"><option value="both">Kannada + translation</option><option value="kannada">Kannada focus</option><option value="audio">Audio first</option></select></label></div><div id="story-list"></div><button id="reveal-story" class="secondary" hidden>Reveal story text</button></section>
+      <section id="sources" class="lesson-section compact-panel"><h2>Sources and notes</h2><ul class="source-list"><li><a href="https://hakka-pa.org/wp-content/kannada-kali/KANNADA_ABHIVRUDDHI_PRADHIKARA.pdf">Kannada Abhivrudhi Pradhikara, <em>Kannada: A Self-Instructional Course</em></a>, Lesson 1, pp. 1–6; Lesson 9, pp. 71–78.</li><li><a href="https://kannadaclass.com/blog/kannada-for-tourists-must-know-phrases-before-visiting-karnataka/">Kannada Class, “Kannada for Tourists”</a>.</li></ul><p class="hint">People and situations are practice examples. New and existing wording, romanization, and recorded speech still need fluent-speaker review.</p></section>
+    </details>
     <p class="review-note">English is a learning aid, not a word-for-word translation. Romanized text is an approximate reading aid.</p>
   </main>
   <footer>Day 1 · Progress stays in this browser. <a href="../">Home</a></footer>

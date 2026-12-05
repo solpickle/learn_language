@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync, statSync} from "node:fs";
-import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions, audioItems} from "../day-1/content.mjs";
+import {phrases, introductionPhrases, dialogue, strangerPairs, story, questions, audioItems, essentialPhrases, essentialPatterns, replyPairs, essentialQuestions} from "../day-1/content.mjs";
 
 const root = new URL("../day-1/", import.meta.url);
 
@@ -60,4 +60,34 @@ test("recording manifest matches the Day 1 source text", () => {
   const manifest = JSON.parse(readFileSync(new URL("audio/manifest.json", root), "utf8"));
   assert.equal(manifest.voice, "kn-IN-SapnaNeural");
   assert.deepEqual(manifest.phrases.map(item => [item.id, item.text]), audioItems.map(item => [item.id, item.kannada]));
+});
+
+test("conversation-first Day 1 keeps every essential recording aligned to existing content", () => {
+  const audio = new Map(audioItems.map(item => [item.id, item.kannada]));
+  assert.equal(essentialPhrases.length, 8);
+  for (const item of essentialPhrases) assert.equal(audio.get(item.audioId || item.id), item.kannada, item.id);
+  assert.equal(essentialPatterns.length, 3);
+  for (const pattern of essentialPatterns) {
+    assert.ok(pattern.segments.length >= 2);
+    assert.ok(pattern.example && pattern.roman && pattern.meaning && pattern.bengali && pattern.hindi);
+  }
+  assert.equal(replyPairs.length, 5);
+  assert.equal(essentialQuestions.length, 6);
+  for (const question of essentialQuestions) {
+    assert.ok(audio.has(question.audioId), question.audioId);
+    assert.ok(question.choices.includes(question.correct));
+    assert.ok(question.reveal);
+  }
+  assert.ok(!audio.has("not-understood"), "redesign should reuse matching recordings rather than add unmatched audio");
+});
+
+test("Day 1 keeps legacy anchors and exposes them through Explore more", () => {
+  const page = readFileSync(new URL("../day-1/index.html", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../day-1/app.js", import.meta.url), "utf8");
+  for (const id of ["phrases", "pattern", "dialogue", "pairings", "story", "quiz", "mission", "sources"]) assert.ok(page.includes(`id="${id}"`), id);
+  for (const id of ["pairings", "story", "sources"]) assert.match(page, new RegExp(`id="${id}"[\\s\\S]*?</details>`));
+  assert.match(app, /target\.closest\("details"\)\?\.setAttribute\("open", ""\)/);
+  assert.match(app, /essentialAnswers/);
+  assert.match(app, /localStorage\.setItem\(storeKey, JSON\.stringify\(\{\.\.\.previous, answers, essentialAnswers/);
+  assert.match(page, /app\.js\?v=day-1-redesign-20261205/);
 });

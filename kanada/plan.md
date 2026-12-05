@@ -1238,3 +1238,4 @@ The learner is preparing for the next real conversation in Bengaluru.
 - [x] Remove old site navigation and app files; commit and deploy removal (7972ea5).
 - [x] Verify standalone tests and saved-audio playback.
 - [ ] Configure new GitHub repository and hosting after user supplies details.
+> **Step 03 handoff — 2026-12-05:** Day 1 conversation-first redesign is implemented on `feat/kannada-day-1-redesign`; the existing audio files, anchors, completion flag, and eight older quiz answers are preserved. Six new essential quiz answers and the optional mission checkbox are stored alongside the old fields under the existing `learn-kannada-day-1-v1` key. All 60 tests pass. Local responsive browser review could not run because the environment denied binding a preview server socket; desktop/mobile visual review, physical phone feedback, and fluent-speaker review remain pending. The implementation PR is pending; do not merge until review is complete.
