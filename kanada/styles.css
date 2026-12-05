@@ -85,3 +85,8 @@ main{padding:20px 0}h1{font-family:Georgia,serif;font-size:clamp(1.65rem,3.6vw,2
 .home-page .primary-action:hover{background:var(--learn-brand-hover)}
 .home-page .tile-lessons,.home-page .tile-talk,.home-page .tile-blocks,.home-page .tile-reading,.home-page .tile-stories,.home-page .tile-practice{background:var(--learn-surface-muted)}
 .home-page :focus-visible{outline-color:var(--learn-focus)}
+.home-page .icon-button{color:var(--learn-brand);border:1px solid var(--learn-border)}
+.home-page .icon-button:hover:not(:disabled){background:var(--learn-surface-muted);color:var(--learn-brand)}
+.home-page .stop-audio{color:var(--learn-brand);border-color:var(--learn-border)}
+.home-page .stop-audio:hover:not(:disabled){background:var(--learn-brand);color:#fff}
+.home-page .mobile-nav a[aria-current="page"],.home-page .reading-list a span:last-child{color:var(--learn-brand)}
