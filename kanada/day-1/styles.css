@@ -67,3 +67,11 @@ body{background:var(--learn-background);color:var(--learn-text)}
 .essential-question .quiz-reveal{background:var(--learn-surface-muted);color:var(--learn-text)}
 .learn-shared-header,.mission-panel #complete{background:var(--learn-brand);color:#fff}
 .learn-phrase-card__audio:not(.learn-phrase-card__audio--icon),.full-audio{background:var(--learn-brand);color:#fff;border-color:var(--learn-brand)}
+.wide-action,.quiz-play,#play-story{background:var(--learn-brand);border-color:var(--learn-brand)}
+.wide-action:hover:not(:disabled),.quiz-play:hover:not(:disabled),#play-story:hover:not(:disabled){background:var(--learn-brand-hover);border-color:var(--learn-brand-hover)}
+.secondary,#stop{color:var(--learn-brand);border-color:var(--learn-border)}
+.secondary:hover:not(:disabled),#stop:hover:not(:disabled){background:var(--learn-brand);color:#fff;border-color:var(--learn-brand)}
+.essential-phrase-grid .learn-phrase-card__audio{color:var(--learn-brand);border-color:var(--learn-border)}
+.essential-phrase-grid .learn-phrase-card__audio:not(.learn-phrase-card__audio--icon){background:var(--learn-surface);color:var(--learn-brand);border-color:var(--learn-border)}
+.answer-options button{color:var(--learn-brand)}
+.wide-action,.quiz-play,#play-story{color:#fff}
