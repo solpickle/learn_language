@@ -105,16 +105,19 @@ test("conversation play icon announces and resets its playback state", async () 
   }, doc);
   const button = conversation.children[0].children.find(node => node.tagName === "BUTTON");
   assert.equal(button.attributes["aria-label"], "Play Hello");
-  assert.equal(button.attributes["aria-pressed"], "false");
+  assert.equal(button.attributes["data-playback-state"], "idle");
   const pending = button.listeners.click();
-  assert.equal(button.textContent, "Ⅱ");
-  assert.equal(button.attributes["aria-label"], "Playing Hello");
-  assert.equal(button.attributes["aria-pressed"], "true");
+  assert.equal(button.textContent, "▶", "the action remains a play/replay control while audio is active");
+  assert.equal(button.attributes["aria-label"], "Replay Hello, currently playing");
+  assert.equal(button.attributes["data-playback-state"], "playing");
   finishPlayback(true);
   await pending;
   assert.equal(button.textContent, "▶");
   assert.equal(button.attributes["aria-label"], "Play Hello");
-  assert.equal(button.attributes["aria-pressed"], "false");
+  assert.equal(button.attributes["data-playback-state"], "idle");
+  const css = readFileSync(new URL("../shared/components.css", import.meta.url), "utf8");
+  assert.match(css, /data-playback-state="playing"\]\{animation:learn-conversation-playing/);
+  assert.match(css, /prefers-reduced-motion:reduce\).*learn-shared-conversation .*animation:none!important/);
 });
 
 test("shared components render authored text through DOM textContent and gate audio on a path", () => {
@@ -153,12 +156,12 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(app, /audioBaseURL: import\.meta\.url/);
   assert.match(app, /createConversationCard\(conversationTurns, \{\s*audioBaseURL: import\.meta\.url/s);
   assert.match(app, /createConversationCard\(dialogue, \{audioBaseURL:import\.meta\.url/s);
-  assert.match(html, /app\.js\?v=day-1-chat-style-20261205/);
+  assert.match(html, /app\.js\?v=day-1-chat-style-20261205-r2/);
   assert.match(app, /content\.mjs\?v=day-1-review-fixes-20261205/);
-  assert.match(app, /shared\/components\.mjs\?v=chat-conversation-20261205/);
-  assert.match(app, /shared\/audio-ui\.mjs\?v=chat-conversation-20261205/);
-  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=chat-conversation-20261205/);
-  assert.match(html, /components\.css\?v=chat-conversation-20261205/);
+  assert.match(app, /shared\/components\.mjs\?v=chat-conversation-20261205-r2/);
+  assert.match(app, /shared\/audio-ui\.mjs\?v=chat-conversation-20261205-r2/);
+  assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=chat-conversation-20261205-r2/);
+  assert.match(html, /components\.css\?v=chat-conversation-20261205-r2/);
 });
 
 test("Pages publish workflow copies every shared browser runtime module", () => {

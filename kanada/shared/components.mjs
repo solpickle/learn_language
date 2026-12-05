@@ -95,14 +95,13 @@ export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker
     const button = el(doc, "button", `learn-phrase-card__audio${iconOnly ? " learn-phrase-card__audio--icon" : ""}`, iconOnly ? "▶" : "▶ Listen");
     button.type = "button";
     button.setAttribute("aria-label", `Play ${phrase.english || phrase.kannada}`);
-    if (iconOnly) button.setAttribute("aria-pressed", "false");
+    if (iconOnly) button.setAttribute("data-playback-state", "idle");
     let playbackRequest = 0;
     button.addEventListener("click", async () => {
       const request = ++playbackRequest;
       if (iconOnly) {
-        button.textContent = "Ⅱ";
-        button.setAttribute("aria-label", `Playing ${phrase.english || phrase.kannada}`);
-        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("data-playback-state", "playing");
+        button.setAttribute("aria-label", `Replay ${phrase.english || phrase.kannada}, currently playing`);
       }
       try {
         await onPlay(item, root, audioURL);
@@ -110,9 +109,8 @@ export function createPhraseCard(item, {onPlay, audioBaseURL, audioPath, speaker
         // Playback failures are reported by the lesson's audio controller.
       } finally {
         if (iconOnly && request === playbackRequest) {
-          button.textContent = "▶";
+          button.setAttribute("data-playback-state", "idle");
           button.setAttribute("aria-label", `Play ${phrase.english || phrase.kannada}`);
-          button.setAttribute("aria-pressed", "false");
         }
       }
     });
