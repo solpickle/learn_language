@@ -172,7 +172,7 @@ export function createSectionNavigation(items, {label = "Lesson sections", doc =
   const nav = el(doc, "nav", "learn-section-nav");
   nav.setAttribute("aria-label", label);
   for (const item of items) {
-    if (!item.href || !doc.getElementById(item.href.slice(1))) continue;
+    if (!item.href || (item.href.startsWith("#") && !doc.getElementById(item.href.slice(1)))) continue;
     const link = el(doc, "a", "", item.label);
     link.href = item.href;
     nav.append(link);

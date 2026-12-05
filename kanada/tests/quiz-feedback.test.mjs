@@ -32,10 +32,14 @@ test("a new answer replaces the prior timer and reset cancels pending highlights
 });
 
 test("quiz answer buttons stay active so the learner can change an answer", () => {
-  for (const path of ["../day-1/app.js", "../day-2/app.js", "../day-3/app.js", "../read/app.js"]) {
+  for (const path of ["../day-1/app.js", "../day-3/app.js", "../read/app.js"]) {
     const source = readFileSync(new URL(path, import.meta.url), "utf8");
     assert.match(source, /answers\[index\] = choice === question\.correct/, path);
     assert.match(source, /highlights\.flash\(index, choice\)/, path);
     assert.doesNotMatch(source, /(?:option|button)\.disabled\s*=\s*(?:resolved|answers\[index\])/, path);
   }
+  const dayTwo = readFileSync(new URL("../day-2/app.js", import.meta.url), "utf8");
+  assert.match(dayTwo, /saved\.essentialAnswers\[question\.id\]\s*=\s*choice/);
+  assert.match(dayTwo, /highlights\.flash\(index,choice\)/);
+  assert.doesNotMatch(dayTwo, /button\.disabled\s*=\s*selected/);
 });

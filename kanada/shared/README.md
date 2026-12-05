@@ -58,15 +58,38 @@ key and audio engine remain page-owned. Days 2–5 and reading pages have not be
 migrated. Keep each lesson's content, progress schema and feedback behavior
 authoritative when adopting these helpers.
 
-## Survive in Bengaluru lesson direction
+## Shared visual identity — Warm Heritage
 
-Use the Day 1 visual language as the reference for future daily lessons in the
-Days 1–5 series; this does not migrate or redesign those pages. Keep the deep
-green lesson header and shared tokens, a compact activity strip, and a numbered
-learning journey. Lead with a real-life conversation, then phrases and reusable
-patterns, replies, listening practice, and a distinct real-world mission. Show
-Kannada first with romanization and English, use soft blue and green for the two
-speakers, and keep Bengali/Hindi comparisons collapsed. Put supplementary
-dialogues, stories, profiles, and sources in a collapsed “Explore more” group.
-Treat this as a consistent structure and palette while keeping each day's
-teaching content, saved audio, progress and interactions specific to that lesson.
+Use `tokens.css` as the source of truth for color. The app uses warm ivory
+backgrounds (`--learn-background`), white learning surfaces, ink-blue primary
+actions and selected navigation (`--learn-brand`), and dark readable text.
+Terracotta (`--learn-accent`) is reserved for small chapter or activity accents.
+For white text on a numbered activity dot, use the darker
+`--learn-accent-contrast` variant to keep the number readable. Other-speaker chat
+uses mist blue and learner chat uses sage, with separate text colors. Pattern
+blocks use mist blue for person/topic, sage for the item, and lavender for the
+expression. Amber is for practical missions. Green and red with pale backgrounds
+are reserved for success and error feedback. Focus uses the muted blue focus
+token. Keep subtle borders, 12–16px radii, short efficient spacing, and avoid
+large saturated fills, gradients, heavy shadows, or unnecessary animation.
+
+Use the Day 1 lesson structure as the standard for future daily lessons: compact
+activity navigation, numbered journey, conversation, essential phrases,
+reusable patterns, replies, practice, mission, and optional Explore More. The
+shared conversation component presents the other speaker on the left in blue and
+the learner on the right in sage, at about 85% width with the existing narrow
+screen allowance. Conversation buttons are circular audio controls; standalone
+phrase cards remain full-width with text-labelled audio. Keep Kannada prominent
+with romanization and English, and collapse Bengali/Hindi comparisons where
+appropriate. Content, recordings, progress and interactions remain lesson-owned.
+
+## Icons and vocabulary illustrations
+
+Functional icons should be small outline marks, inherit `currentColor`, and
+carry an accessible name when interactive. Keep tap targets at least 44px. Use
+`kanada/assets/illustrations/vocabulary/` for reusable, locally stored SVG
+vocabulary art. Use one restrained illustration style and the shared palette;
+illustrations are decorative companions to labeled text, not substitutes for
+Kannada, romanization, translation or audio. Do not add a remote asset source or
+an icon dependency for a few interface controls. Keep the GitHub Pages copy
+workflow in sync with any new shared assets.

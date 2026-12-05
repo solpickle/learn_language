@@ -70,3 +70,18 @@ main{padding:20px 0}h1{font-family:Georgia,serif;font-size:clamp(1.65rem,3.6vw,2
 @media(max-width:359px){.home-main{width:calc(100% - 24px)}.home-hero{padding:15px}.journey{margin-inline:2px;padding:12px}.explore-grid{margin-inline:2px;gap:8px}.explore-tile{padding:11px;min-height:138px}.explore-tile strong{font-size:.92rem}.explore-tile>span:not(.tile-icon){font-size:.78rem}.lesson-row{padding-inline:8px}.lesson-row>span:first-child{gap:6px}.lesson-row>span:first-child span{font-size:.82rem}}
 @media(orientation:landscape) and (max-height:500px){.mobile-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.mobile-nav a{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
+
+/* Warm Heritage colour-only home update; layout and learning flow stay unchanged. */
+.home-page{background:var(--learn-background);color:var(--learn-text)}
+.home-page header.home-hero{background:var(--learn-brand)}
+.home-page .brand-row{color:#eee8dd}
+.home-page .hero-lead,.home-page .hero-motto{color:#f2ede4}
+.home-page .panel,.home-page .lesson-row,.home-page .explore-tile{background:var(--learn-surface);border-color:var(--learn-border);color:var(--learn-text)}
+.home-page .journey-row h2,.home-page .section-title{color:var(--learn-text)}
+.home-page .muted,.home-page .journey .eyebrow{color:var(--learn-muted)}
+.home-page .journey-icon,.home-page .tile-icon,.home-page .tile-lessons small,.home-page .tile-talk small,.home-page .tile-blocks small,.home-page .tile-reading small,.home-page .tile-stories small,.home-page .tile-practice small{color:var(--learn-brand);border-color:var(--learn-brand)}
+.home-page .progress-track{background:var(--learn-surface-muted)}
+.home-page .progress-track span,.home-page .primary-action{background:var(--learn-brand)}
+.home-page .primary-action:hover{background:var(--learn-brand-hover)}
+.home-page .tile-lessons,.home-page .tile-talk,.home-page .tile-blocks,.home-page .tile-reading,.home-page .tile-stories,.home-page .tile-practice{background:var(--learn-surface-muted)}
+.home-page :focus-visible{outline-color:var(--learn-focus)}

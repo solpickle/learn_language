@@ -77,6 +77,66 @@
       "id": "story-5",
       "text": "ಧನ್ಯವಾದಗಳು.",
       "file": "story-5.mp3"
+    },
+    {
+      "id": "coffee-no",
+      "text": "ನನಗೆ ಕಾಫಿ ಬೇಡ",
+      "file": "coffee-no.mp3"
+    },
+    {
+      "id": "water-available-q",
+      "text": "ನೀರು ಇದೆಯಾ?",
+      "file": "water-available-q.mp3"
+    },
+    {
+      "id": "available-yes",
+      "text": "ಹೌದು, ಇದೆ.",
+      "file": "available-yes.mp3"
+    },
+    {
+      "id": "available-no",
+      "text": "ಇಲ್ಲ.",
+      "file": "available-no.mp3"
+    },
+    {
+      "id": "water-kodi",
+      "text": "ಸ್ವಲ್ಪ ನೀರು ಕೊಡಿ.",
+      "file": "water-kodi.mp3"
+    },
+    {
+      "id": "enough",
+      "text": "ಸಾಕು.",
+      "file": "enough.mp3"
+    },
+    {
+      "id": "coffee-question",
+      "text": "ಕಾಫಿ ಬೇಕಾ?",
+      "file": "coffee-question.mp3"
+    },
+    {
+      "id": "tea-available-q",
+      "text": "ಚಹಾ ಇದೆಯಾ?",
+      "file": "tea-available-q.mp3"
+    },
+    {
+      "id": "ishtu-enough-q",
+      "text": "ಇಷ್ಟು ಸಾಕಾ?",
+      "file": "ishtu-enough-q.mp3"
+    },
+    {
+      "id": "enough-yes",
+      "text": "ಹೌದು, ಸಾಕು.",
+      "file": "enough-yes.mp3"
+    },
+    {
+      "id": "water-no",
+      "text": "ನನಗೆ ನೀರು ಬೇಡ",
+      "file": "water-no.mp3"
+    },
+    {
+      "id": "ondhu-tea-kodi",
+      "text": "ಒಂದು ಚಹಾ ಕೊಡಿ.",
+      "file": "ondhu-tea-kodi.mp3"
     }
   ]
 }

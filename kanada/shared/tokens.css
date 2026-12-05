@@ -1,18 +1,29 @@
 :root {
-  --learn-brand: #124e43;
-  --learn-primary: #16665a;
-  --learn-background: #f7f9f8;
-  --learn-surface: #fff;
-  --learn-text: #23302d;
-  --learn-muted: #59645f;
-  --learn-border: #dde5e0;
-  --learn-success: #24664d;
-  --learn-error: #a33d3d;
-  --learn-speaker-learner: #e5f2eb;
-  --learn-speaker-other: #e7effa;
-  --learn-pattern-subject: #e1edfc;
-  --learn-pattern-object: #e0f1e7;
-  --learn-pattern-verb: #f0e5f7;
+  /* Warm Heritage: shared semantic palette for the whole learning app. */
+  --learn-brand: #243b4a;
+  --learn-brand-hover: #1b303d;
+  --learn-primary: #243b4a;
+  --learn-accent: #b66b50;
+  --learn-accent-contrast: #8d503b;
+  --learn-background: #f8f5ef;
+  --learn-surface: #ffffff;
+  --learn-surface-muted: #f1eee8;
+  --learn-text: #263238;
+  --learn-muted: #686d70;
+  --learn-border: #dedad2;
+  --learn-success: #347454;
+  --learn-success-background: #e6f0e8;
+  --learn-error: #a44343;
+  --learn-error-background: #f8e7e7;
+  --learn-speaker-learner: #e4ebe1;
+  --learn-speaker-learner-text: #52674d;
+  --learn-speaker-other: #e9eff6;
+  --learn-speaker-other-text: #48647d;
+  --learn-pattern-subject: #e9eff6;
+  --learn-pattern-object: #e4ebe1;
+  --learn-pattern-verb: #ede7f4;
+  --learn-mission: #f4e8d1;
+  --learn-focus: #48647d;
   --learn-space-1: 4px;
   --learn-space-2: 8px;
   --learn-space-3: 12px;
@@ -23,5 +34,4 @@
   --learn-radius-sm: 8px;
   --learn-radius-md: 12px;
   --learn-radius-lg: 16px;
-  --learn-focus: #0b6b5b;
 }
