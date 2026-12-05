@@ -47,3 +47,16 @@ conversation cards, and sentence segments. Its quiz renderer, content, progress
 key and audio engine remain page-owned. Days 2–5 and reading pages have not been
 migrated. Keep each lesson's content, progress schema and feedback behavior
 authoritative when adopting these helpers.
+
+## Survive in Bengaluru lesson direction
+
+Use the Day 1 visual language as the reference for future daily lessons in the
+Days 1–5 series; this does not migrate or redesign those pages. Keep the deep
+green lesson header and shared tokens, a compact activity strip, and a numbered
+learning journey. Lead with a real-life conversation, then phrases and reusable
+patterns, replies, listening practice, and a distinct real-world mission. Show
+Kannada first with romanization and English, use soft blue and green for the two
+speakers, and keep Bengali/Hindi comparisons collapsed. Put supplementary
+dialogues, stories, profiles, and sources in a collapsed “Explore more” group.
+Treat this as a consistent structure and palette while keeping each day's
+teaching content, saved audio, progress and interactions specific to that lesson.

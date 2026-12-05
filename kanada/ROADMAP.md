@@ -6,7 +6,7 @@ Step 01 is complete when its implementation and acceptance checks pass. All othe
 
 - [x] Step 01: Homepage redesign and V2 foundation (merged in PR #31; automated tests and GitHub Pages deployment passed; browser viewport checks covered 360px, 390px, 430px and desktop widths. Physical phone review remains manual).
 - [x] Step 02: Shared UI components (shared tokens, scoped components and Day 1 pilot implemented; 56 automated tests pass; local browser checks covered 320px, 360px, 390px, 430px, 768px and 1280px, including navigation and recorded phrase playback. Physical phone/touch review and fluent-speaker review remain manual; other lesson pages are not migrated).
-- [ ] Step 03: Day 1 conversation-first redesign (implementation and 60 automated tests are complete on `feat/kannada-day-1-redesign`; [PR #33](https://github.com/solpickle/learn_language/pull/33) is open for review. Local responsive browser review could not run because this environment blocks binding a local preview server. Physical phone/touch and fluent-speaker checks remain manual).
+- [ ] Step 03: Day 1 conversation-first redesign (the supplementary visual guidance is applied on `feat/kannada-day-1-redesign`; [PR #33](https://github.com/solpickle/learn_language/pull/33) remains open for review; all 61 automated tests pass. Responsive browser review could not run because this environment blocks local preview server sockets. Physical phone/touch and fluent-speaker checks remain manual).
 - [ ] Step 04: Day 2 update.
 - [ ] Step 05: Day 3 update.
 - [ ] Step 06: Day 4 update.

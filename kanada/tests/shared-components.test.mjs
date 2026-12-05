@@ -107,7 +107,7 @@ test("Day 1 pilot preserves its progress key, activity anchors and existing quiz
   assert.match(app, /audioBaseURL: import\.meta\.url/);
   assert.match(app, /createConversationCard\(conversationTurns, \{\s*audioBaseURL: import\.meta\.url/s);
   assert.match(app, /createConversationCard\(dialogue, \{audioBaseURL:import\.meta\.url/s);
-  assert.match(html, /app\.js\?v=day-1-redesign-20261205/);
+  assert.match(html, /app\.js\?v=day-1-visual-guidance-20261205/);
   assert.match(app, /shared\/components\.mjs\?v=day-1-redesign-20261205/);
   assert.match(app, /shared\/audio-ui\.mjs\?v=day-1-redesign-20261205/);
   assert.match(readFileSync(new URL("../shared/audio-ui.mjs", import.meta.url), "utf8"), /components\.mjs\?v=day-1-redesign-20261205/);

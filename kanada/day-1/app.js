@@ -221,8 +221,28 @@ function openAnchorDetails() {
     requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
   }
 }
+function setActiveActivity(section) {
+  if (!section?.dataset.activity) return;
+  const number = section.dataset.activity;
+  $("activity-progress").textContent = `DAY 01 · ACTIVITY ${number} OF 6`;
+  document.querySelectorAll(".day-nav-links a[href^='#']").forEach(link => {
+    if (link.getAttribute("href") === `#${section.id}`) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
+  });
+}
 openAnchorDetails();
 window.addEventListener("hashchange", openAnchorDetails);
+document.querySelectorAll(".day-nav-links a[href^='#']").forEach(link => link.addEventListener("click", () => {
+  const target = document.getElementById(link.getAttribute("href").slice(1));
+  setActiveActivity(target);
+}));
+if ("IntersectionObserver" in window) {
+  const activityObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveActivity(visible.target);
+  }, {rootMargin:"-18% 0px -62% 0px", threshold:[0,.15,.3,.5]});
+  document.querySelectorAll("[data-activity]").forEach(section => activityObserver.observe(section));
+}
 romanToggle.addEventListener("change", () => { applyVisibility(); saveProgress(); });
 englishToggle.addEventListener("change", () => { applyVisibility(); saveProgress(); });
 rate.addEventListener("change", saveProgress);

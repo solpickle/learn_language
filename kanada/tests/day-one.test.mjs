@@ -89,5 +89,24 @@ test("Day 1 keeps legacy anchors and exposes them through Explore more", () => {
   assert.match(app, /target\.closest\("details"\)\?\.setAttribute\("open", ""\)/);
   assert.match(app, /essentialAnswers/);
   assert.match(app, /localStorage\.setItem\(storeKey, JSON\.stringify\(\{\.\.\.previous, answers, essentialAnswers/);
-  assert.match(page, /app\.js\?v=day-1-redesign-20261205/);
+  assert.match(page, /app\.js\?v=day-1-visual-guidance-20261205/);
+});
+
+test("Day 1 uses the shared six-activity visual journey and responsive navigation", () => {
+  const page = readFileSync(new URL("../day-1/index.html", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../day-1/app.js", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../day-1/styles.css", import.meta.url), "utf8");
+  const activityIds = [...page.matchAll(/data-activity="([1-6])"/g)].map(match => match[1]);
+  assert.deepEqual(activityIds, ["1", "2", "3", "4", "5", "6"]);
+  for (const id of ["dialogue", "phrases", "pattern", "replies", "quiz", "mission"]) {
+    assert.match(page, new RegExp(`class="activity-list"[\\s\\S]*?href="#${id}"`));
+    assert.match(page, new RegExp(`class="day-nav-links"[\\s\\S]*?href="#${id}"`));
+  }
+  assert.match(page, /What you’ll learn today/);
+  assert.match(page, /Explore More/);
+  assert.match(app, /IntersectionObserver/);
+  assert.match(app, /DAY 01 · ACTIVITY \$\{number\} OF 6/);
+  assert.match(css, /\.day-nav\{position:sticky/);
+  assert.match(css, /@media\(min-width:650px\)\{\.lesson-overview\{grid-template-columns/);
+  assert.match(css, /\.mission-panel\{background:var\(--learn-speaker-learner\)/);
 });
